@@ -517,10 +517,11 @@ const WORLD_EVENT_DATA={
  czechia:['🏰 Prague Castle Rally','slalom','#e7b5ff','kasteelpoorten']
 };
 const WORLD_EVENT_RULES={collect:['Verzamel 5 voorwerpen',5,34],dodge:['Ontwijk 5 rode hindernissen',5,36],jump:['Spring door 4 ringen',4,40],slalom:['Rij door 5 poorten',5,34],stop:['Rem tot stilstand in 3 zones',3,45],delivery:['Pak 3 pakketten en lever ze af',4,44],chase:['Haal de gouden rivaal in',1,34],clean:['Rij 200 m zonder crash',200,35],boost:['Gebruik turbo in 4 zones',4,38]};
-let localEvent=null,localNext=140,localFirst=true;
+const LOCAL_EVENT_CHANCE=.15;
+let localEvent=null,localNext=140;
 function localWins(){if(!profile.worldEventWins||typeof profile.worldEventWins!=='object'||Array.isArray(profile.worldEventWins))profile.worldEventWins={};return profile.worldEventWins}
 function eventInfo(id){let [name,kind,color,object]=WORLD_EVENT_DATA[id];let [rule,goal,duration]=WORLD_EVENT_RULES[kind];return {name,kind,color,object,rule,goal,duration,reward:800+Math.floor((WORLDS.find(w=>w.id===id).level-1)/10)*115}}
-function resetLocalEvent(){localEvent=null;localFirst=true;localNext=z+115}
+function resetLocalEvent(){localEvent=null;localNext=z+115}
 function localEventAvailable(){return phase==='play'&&gameMode==='classic'&&!trouble&&!drillEvent&&!meteorEvent&&!sprintEvent&&!localEvent&&time>22}
 function startLocalEvent(){
  if(!localEventAvailable())return;
@@ -532,7 +533,7 @@ function startLocalEvent(){
  localEvent={...info,world:profile.world,left:duration,count:0,items,loaded:0,cleanDist:0,foe:kind==='chase'?{z:z+36,lane:0,kind:'sedan',color:'#f9ce55',vel:Math.max(13,specs().speed*.83),roll:0}:null};
  // Events are optional side missions: leave the passenger mission visible and grant time to try.
  if(localEvent.foe){let f=localEvent.foe;f.cruise=f.vel;for(let t of traffic)if(Math.abs(t.lane-f.lane)<trafficSideGap(f,t))f.z=Math.max(f.z,t.z+trafficGap(f,t));traffic.push(f)}
- time=Math.max(time,duration+8);localFirst=false;gameBanner(info.name+' · '+info.rule);syncMeteor();syncChallenge();
+ time=Math.max(time,duration+8);gameBanner(info.name+' · '+info.rule);syncMeteor();syncChallenge();
 }
 function finishLocal(win){
  let e=localEvent;if(!e)return;localEvent=null;localNext=z+(win?420:270);
@@ -540,7 +541,7 @@ function finishLocal(win){
  else gameBanner(e.name+' · Probeer later opnieuw!');
  syncMeteor();syncChallenge();
 }
-function maybeLocalEvent(){if(z<localNext||!localEventAvailable())return;if(localFirst||Math.random()<.6)startLocalEvent();else localNext=z+180}
+function maybeLocalEvent(){if(z<localNext||!localEventAvailable())return;if(Math.random()<LOCAL_EVENT_CHANCE)startLocalEvent();else localNext=z+180}
 function updateLocalEvent(old,dt){
  let e=localEvent;if(!e)return;if(trouble||drillEvent){syncMeteor();return}e.left-=dt;
  if(e.kind==='chase'){
