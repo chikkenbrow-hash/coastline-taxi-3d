@@ -1,6 +1,6 @@
 # Coastline Taxi graphics stages
 
-The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, camera and the original meshes are unchanged. The only modified game functions are the optional render-stage hooks and the existing resize program binding. The level starts at 0; press `0`–`9` while playing or add `?level=1` to the URL (also usable on mobile). Levels 2 and 3 add PBR and dusk lighting. Levels 4 and 5 add ambient occlusion and planar wet-road reflections; levels 6–9 currently inherit level 5.
+The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, camera and the original meshes are unchanged. The only modified game functions are the optional render-stage hooks and the existing resize program binding. The level starts at 0; press `0`–`9` while playing or add `?level=1` to the URL (also usable on mobile). Levels 2 and 3 add PBR and dusk lighting. Levels 4 and 5 add ambient occlusion and planar wet-road reflections; Levels 6–7 add night lighting, emissive bloom and volumetric light. Levels 8–9 currently inherit level 7.
 
 ## Stage 0–1
 
@@ -70,3 +70,17 @@ The actual scene is rendered again from a reflected camera, at half framebuffer 
 - Browser screenshot diagnostic: `node capture.mjs --level 4 --view ao --time 0 --out captures/ao.png`.
 - Native renderer-only diagnostic: `node capture-native.cjs 4 /tmp/taxi-ao.json ao`, then `python replay-native.py /tmp/taxi-ao.json /tmp/taxi-ao.png`.
 - Stage 5 reflections are exact for the local tangent plane, not for every distant object across hill crests. Actual browser and mobile GPU performance still need testing.
+
+## Stage 6 — emissive night and bloom
+
+Night uses a seeded, dark sky and prefiltered cool night cubemap, with warm amber, red and limited cyan light sources. Original geometry keeps its existing six-float buffer; a separate per-vertex emission tag buffer is uploaded only for the night stages. Lights are tagged from the existing lamp, headlight, taillight, sign and window geometry; engine/accent lights use amber when present. Added instanced glass uses a deterministic per-instance center hash, with roughly half the windows dark. HDR values are about 2.2 for windows, 10 for lamps, 6 for tails, 9 for headlights, and 4 for signs. Up to 30 nearest source positions illuminate real surface normals and materials with distance and angular falloff; the rank cutoff fades smoothly. The night PBR variant uses the existing cascaded shadows for the subtle main light; individual point/spot lights do not cast their own shadow maps.
+
+A bright-only threshold extracts HDR values into a half/quarter/eighth-resolution bloom chain, with horizontal and vertical blur at each scale, then blends narrow and broad glows into the linear HDR frame before the one final tone-map. Bloom textures encode linear radiance with a square-root transfer in RGBA8 to keep WebGL1 compatibility. The night mirrored-camera reflection pass carries the brighter emissive range. An optional small depth bias on instanced glass prevents rasterization overlap without moving geometry.
+
+## Stage 7 — volumetric light and light mist
+
+28 sample steps per view ray at half resolution, capped at the existing depth prepass or 72 m. Up to 10 nearby lamps/headlights contribute soft light cones; paired vehicle headlights follow actual lamp positions and car orientation. Low, smoothly drifting density is modulated by terrain height and deterministic spatial variation. A seeded, high-pass ranked 32×32 blue-noise-like jitter texture prevents regularly spaced bands; two depth/normal-aware bilateral blur passes remove visible stepping. A faint horizon glow increases depth. The integrated scattering and mist transmittance composite in the final linear HDR pass before tone mapping. Geometry occludes the view ray; per-light volumetric shadows are not implemented. No-HDR or unsupported shader/framebuffer configurations fall back to previous supported stages.
+
+## Stage 6–7 verification
+
+At the fixed initial game frame (1000×650), 8,808 instances, stage 6: 166 draw calls, stage 7: 169 draw calls, three bloom resolutions, 30 selected direct sources and up to 10 volumetric sources. Mesa GLES actual draw replay produced zero GL errors. The pre-upgrade and post-upgrade stage-5 PNGs matched byte for byte; the game state and camera are identical throughout the comparison. The native capture is a renderer-only screenshot, not a full Chromium HUD screenshot. Mobile GPU performance and real-browser compatibility still need checking before deployment.

@@ -19,7 +19,7 @@ def arr(a):
  if isinstance(a,dict):
   b=base64.b64decode(a['bytes']);return (F*(len(b)//4)).from_buffer_copy(b)
  return (F*len(a))(*a)
-objects={None:0};uniforms={}; programs={}; binds={'aPos':0,'aColor':1,'aLocal':0,'aShade':1,'aCenter':2,'aScale':3,'aRot':4,'aTint':5,'aQuad':0};errs={};fb=0
+objects={None:0};uniforms={}; programs={}; binds={'aPos':0,'aColor':1,'aLocal':0,'aShade':1,'aCenter':2,'aScale':3,'aRot':4,'aTint':5,'aNight':6,'aQuad':0};errs={};fb=0
 def obj(x):return objects[x]
 def checkshader(h,t):
  ok=I();gl('get'+t+'iv',[U,U,P],[h,0x8b81 if t=='Shader' else 0x8b82,C.byref(ok)])
