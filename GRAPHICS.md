@@ -1,6 +1,6 @@
 # Coastline Taxi graphics stages
 
-The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, camera and the original meshes are unchanged. The only modified game functions are the optional render-stage hooks and the existing resize program binding. The level starts at 0; press `0`–`9` while playing or add `?level=1` to the URL (also usable on mobile). Levels 2 and 3 add PBR and dusk lighting. Levels 4–9 currently inherit level 3.
+The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, camera and the original meshes are unchanged. The only modified game functions are the optional render-stage hooks and the existing resize program binding. The level starts at 0; press `0`–`9` while playing or add `?level=1` to the URL (also usable on mobile). Levels 2 and 3 add PBR and dusk lighting. Levels 4 and 5 add ambient occlusion and planar wet-road reflections; levels 6–9 currently inherit level 5.
 
 ## Stage 0–1
 
@@ -54,3 +54,19 @@ A warm low directional light, cool sky-driven diffuse/reflection lighting, three
   ```
   Requires Mesa EGL/GLES, Python Pillow. Repeat with level 1 or 3 for the exact same fixed first simulation frame. This captures the actual game rendering commands and background, not the HTML HUD; it is not a full Chromium screenshot.
 - Performance on real mobile GPUs, browser pixel equivalence, and moving-camera shadow stability still require browser/device testing before release. Main stays untouched until all graphics stages are complete.
+
+## Stage 4 — ambient occlusion
+
+The custom renderer writes linear 16-bit depth and octahedral view-facing normals to a half-resolution geometry buffer. Three horizon slices with four steps per side estimate GTAO-style visibility at 1 m and 0.15 m radii, followed by two depth/normal-aware bilateral blur passes. Analytic soft contact shadows under the taxi and the nearest moving entities augment the geometry-derived occlusion. The combined occlusion affects sky/environment lighting only: directional lighting and emissive components remain untouched. Use `?level=4&view=ao` to view the isolated monochrome occlusion. If the required framebuffer/shaders cannot be set up, the renderer retains stage 3.
+
+## Stage 5 — wet-road planar reflections
+
+The actual scene is rendered again from a reflected camera, at half framebuffer resolution, with below-plane/terrain clipping and reflected sky. The plane is tangent to the existing road beneath the taxi; since the road is curved and hilly, reflections fade where its slope deviates strongly from that local plane. No geometry, controls or gameplay camera are changed. Seeded world-space wet patches are influenced by road edges and slope. The wet shader darkens asphalt, varies roughness toward 0.4 (damp) and 0.05 (puddles), distorts reflections by the material normal, blurs damp reflections along the road and applies Fresnel weighting. Dry areas retain their original roughness and texture. The 8-sampler WebGL1 limit is respected by packing AO into the reflection texture's alpha channel.
+
+## Stage 4–5 verification
+
+- At the same initial gameplay frame (1000×650): 8,808 instances, 131 draw calls at Stage 4 and 157 at Stage 5, including the 500×325 reflection buffer. All four replay states (Level 3, 4, AO diagnostic, 5) match exactly. Mesa GLES replay reported zero GL errors.
+- Test the reflection math and fixed-camera/level switching with `node test-graphics.cjs` and `node test-regression.cjs /tmp/original-taxi.html`.
+- Browser screenshot diagnostic: `node capture.mjs --level 4 --view ao --time 0 --out captures/ao.png`.
+- Native renderer-only diagnostic: `node capture-native.cjs 4 /tmp/taxi-ao.json ao`, then `python replay-native.py /tmp/taxi-ao.json /tmp/taxi-ao.png`.
+- Stage 5 reflections are exact for the local tangent plane, not for every distant object across hill crests. Actual browser and mobile GPU performance still need testing.

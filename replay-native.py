@@ -57,6 +57,8 @@ for row in q['calls']:
  elif name=='renderbufferStorage':gl(name,[U,U,I,I],a)
  elif name in ['uniform1f','uniform1i']:gl(name,[I,F if name.endswith('f') else I],[uniforms[a[0]],a[1]])
  elif name=='uniform3fv':gl(name,[I,I,P],[uniforms[a[0]],1,arr(a[1])])
+ elif name=='uniform4fv':
+  values=arr(a[1]);gl(name,[I,I,P],[uniforms[a[0]],len(values)//4,values])
  elif name=='uniformMatrix4fv':gl(name,[I,I,B,P],[uniforms[a[0]],1,a[1],arr(a[2])])
  elif name=='vertexAttribPointer':gl(name,[U,I,U,B,I,P],a)
  elif name=='pixelStorei':
