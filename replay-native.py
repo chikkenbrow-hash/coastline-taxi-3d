@@ -1,5 +1,5 @@
 # Optional Linux renderer-only verification using Mesa EGL/GLES and Pillow. No HTML HUD.
-import ctypes as C,json,sys,base64,os
+import ctypes as C,json,sys,base64,os,time,statistics
 from PIL import Image
 q=json.load(open(sys.argv[1])); W,H=q['W'],q['H']; out=sys.argv[2]
 E=C.CDLL('libEGL.so.1');G=C.CDLL('libGLESv2.so.2');P=C.c_void_p;I=C.c_int;U=C.c_uint;F=C.c_float;B=C.c_ubyte
@@ -19,15 +19,20 @@ def arr(a):
  if isinstance(a,dict):
   b=base64.b64decode(a['bytes']);return (F*(len(b)//4)).from_buffer_copy(b)
  return (F*len(a))(*a)
-objects={None:0};uniforms={}; programs={}; binds={'aPos':0,'aColor':1,'aLocal':0,'aShade':1,'aCenter':2,'aScale':3,'aRot':4,'aTint':5,'aNight':6,'aQuad':0};errs={};fb=0
+objects={None:0};uniforms={}; programs={}; binds={'aPos':0,'aColor':1,'aLocal':0,'aShade':1,'aCenter':2,'aScale':3,'aRot':4,'aTint':5,'aNight':6,'aRainSeed':7,'aQuad':0};errs={};fb=0
 def obj(x):return objects[x]
 def checkshader(h,t):
  ok=I();gl('get'+t+'iv',[U,U,P],[h,0x8b81 if t=='Shader' else 0x8b82,C.byref(ok)])
  if not ok.value:
   log=C.create_string_buffer(16384);gl('get'+t+'InfoLog',[U,I,P,P],[h,16384,None,log]);raise RuntimeError(log.value)
+times=[];start=0
 for row in q['calls']:
  name,*a=row
- if name in ['createBuffer','createFramebuffer','createRenderbuffer','createTexture']:
+ if name=='frameStart':
+  gl('finish',[],[]);start=time.perf_counter();continue
+ elif name=='frameEnd':
+  gl('finish',[],[]);times.append(time.perf_counter()-start);continue
+ elif name in ['createBuffer','createFramebuffer','createRenderbuffer','createTexture']:
   h=U();gl('gen'+name[6:]+'s',[I,P],[1,C.byref(h)]);objects[a[0]]=h.value
  elif name=='createShader':objects[a[0]]=gl(name,[U],[a[1]],U)
  elif name=='createProgram':objects[a[0]]=gl(name,[],[],U)
@@ -70,6 +75,8 @@ for row in q['calls']:
  elif name=='drawArrays':gl(name,[U,I,I],a)
  elif name=='viewport':gl(name,[I,I,I,I],a)
  elif name=='clearColor':gl(name,[F,F,F,F],a)
+ elif name=='blendFunc':gl(name,[U,U],a)
+ elif name=='depthMask':gl(name,[B],a)
  elif name=='polygonOffset':gl(name,[F,F],a)
  elif name in ['activeTexture','clear','enable','disable','depthFunc','disableVertexAttribArray','enableVertexAttribArray','generateMipmap']:gl(name,[U],a)
  else:raise RuntimeError(name)
@@ -79,4 +86,4 @@ for row in q['calls']:
   status=gl('checkFramebufferStatus',[U],[0x8d40],U)
   assert status==0x8cd5,hex(status)
 gl('finish',[],[]);raw=(B*(W*H*4))();gl('readPixels',[I,I,I,I,U,U,P],[0,0,W,H,0x1908,0x1401,raw]);im=Image.frombytes('RGBA',(W,H),bytes(raw)).transpose(Image.Transpose.FLIP_TOP_BOTTOM);sky=Image.open(sys.argv[1]+'.sky.png').convert('RGBA');sky.alpha_composite(im);sky.convert('RGB').save(out)
-print('GLES errors:',errs,'rendered',out,q['stats'])
+print('GLES errors:',errs,'rendered',out,q['stats']);print('TIMINGS',times,'FPS',round(1/statistics.median(times[1:] or times),2) if times else None);assert not errs,errs

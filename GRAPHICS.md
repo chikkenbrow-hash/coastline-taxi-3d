@@ -1,6 +1,6 @@
 # Coastline Taxi graphics stages
 
-The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, camera and the original meshes are unchanged. The only modified game functions are the optional render-stage hooks and the existing resize program binding. The level starts at 0; press `0`–`9` while playing or add `?level=1` to the URL (also usable on mobile). Levels 2 and 3 add PBR and dusk lighting. Levels 4 and 5 add ambient occlusion and planar wet-road reflections; Levels 6–7 add night lighting, emissive bloom and volumetric light. Levels 8–9 currently inherit level 7.
+The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, underlying camera and original meshes are unchanged. Stage 9 is the default for new and existing visitors without a saved graphics choice; the same main/pause menu lets mobile players select any stage from 0 to 9, and remembers that choice independently of game progress. Desktop players can press 0–9 live. A URL parameter such as `?level=0` overrides the saved choice. High stages on coarse-pointer mobile devices render at a reduced pixel ratio (0.85, adapting to 0.56 under sustained slow frames); the simulation timing and controls are unchanged. Unsupported effects fall back to the highest supported stage. Stage 0 retains the original gameplay rendering path.
 
 ## Stage 0–1
 
@@ -84,3 +84,15 @@ A bright-only threshold extracts HDR values into a half/quarter/eighth-resolutio
 ## Stage 6–7 verification
 
 At the fixed initial game frame (1000×650), 8,808 instances, stage 6: 166 draw calls, stage 7: 169 draw calls, three bloom resolutions, 30 selected direct sources and up to 10 volumetric sources. Mesa GLES actual draw replay produced zero GL errors. The pre-upgrade and post-upgrade stage-5 PNGs matched byte for byte; the game state and camera are identical throughout the comparison. The native capture is a renderer-only screenshot, not a full Chromium HUD screenshot. Mobile GPU performance and real-browser compatibility still need checking before deployment.
+
+## Stage 8 — weather and speed
+
+A seeded, immutable instance buffer drives 2,800 rain streaks, 400 ground splashes and 200 wheel spray particles. The vertex shader wraps rain around the camera, adjusts leaning to speed, and lights drops with nearby lamps. Particles depth-test against the scene; the wheel spray is speed-scaled and splashes follow terrain height. Wet-road shaders add animated concentric ripple distortion. The last camera basis and stable traffic identity/translation reproject world positions reconstructed from the depth prepass; a 12-tap depth-aware HDR sample kernel leaves the taxi and distant scenery sharp. A capped render-only camera lag and high-speed vibration are applied without modifying the gameplay camera or simulation. Rotational and articulated object motion is approximated with centre translation; no per-vertex object history buffer is used. Devices lacking ANGLE instancing omit the GPU weather batch.
+
+## Stage 9 — filmic grade
+
+The sole display pass applies an ACES fitted curve (taxi exposure), restrained teal shadows and amber highlights, slight desaturation, taxi colour protection, subtle corner fringing, vignette and deterministic frame-changing grain. The benchmark reference was Dima Pechurin's real wet night road photograph: https://unsplash.com/photos/asphalt-road-with-post-light-during-night-time-yZ3ODX1vgrA . Cumulative calibration steps: 1) longer, stronger wet reflections; 2) varied window output; 3) darker distant surfaces and better depth contrast; 4) brighter rain in light pools; 5) controlled blacks and vignette. Query `?level=9&gradefix=0` through `5` to reproduce each step. The geometry is still the original stylised world, not a photorealistic model.
+
+## Stage 8–9 verification
+
+Native Mesa GLES 1000×650 fixed moving frame at 0.867 simulated seconds, seeded input: 8,808 instances, stage 8/9: 170 draws including the weather batch. All stages draw at the same underlying simulation/camera state. Benchmark varies by machine; the Mesa software-renderer FPS is not representative of a physical iPhone. The native script now records four frames, measures the median of the final three synchronized frames, and accepts an optional grade fix number; its images omit the HTML HUD.
