@@ -1,6 +1,6 @@
 # Coastline Taxi graphics stages
 
-The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, camera and the original meshes are unchanged. The only modified game functions are the optional render-stage hooks and the existing resize program binding. The level starts at 0; press `0`–`9` while playing or add `?level=1` to the URL (also usable on mobile). Levels 2–9 are placeholders and currently inherit level 1.
+The game uses a custom WebGL1 renderer, not Three.js. Controls, collision geometry, camera and the original meshes are unchanged. The only modified game functions are the optional render-stage hooks and the existing resize program binding. The level starts at 0; press `0`–`9` while playing or add `?level=1` to the URL (also usable on mobile). Levels 2 and 3 add PBR and dusk lighting. Levels 4–9 currently inherit level 3.
 
 ## Stage 0–1
 
@@ -30,3 +30,27 @@ Optional: `--seed 20261227 --width 1280 --height 720 --mode classic` (or `duel`)
 - Instrumented WebGL: 26 draw calls with HDR (22 instanced geometry + static road + dynamic game objects + sky + final tone map). Without HDR: 24; without instancing: 3 (5 with HDR). These are tested render-call counts, not measured FPS.
 - `git show main:index.html > /tmp/original-taxi.html`, then `node test-regression.cjs /tmp/original-taxi.html`: identical Level 0 draw-buffer hashes, camera, geometry and gameplay state across eight fixed simulation frames. Tested keyboard switching and WebGL/Canvas2D fallback logic. All four shader programs also compile and link under an OpenGL ES software context.
 - Headless browser screenshot pixel comparison still required on a machine with Chromium installed; no iPhone FPS claim is made.
+
+
+## Stage 2 — physically based materials
+
+Eight seeded tileable surfaces: asphalt, concrete/paving, brick, painted surfaces, glass, bare metal, rubber and organic ground/vegetation. Each material's shared periodic height/noise/joint field produces linear albedo, tangent normal, roughness and AO (with binary metalness). The 24 GPU map channels are packed into three padded 1024×512 atlases; AO/roughness/metalness share ORM. World-space projection uses 0.21 m brick width and 0.40 m paving stones. The shader blends macro stains, low dirt, rust and original per-object color. The player car receives a separate paint pass and car-local panel gaps, edge scratches and road grime. Original geometry, locations, collision and camera stay unchanged.
+
+The WebGL1 implementation uses derivative normals and a Cook–Torrance BRDF (GGX). Hardware anisotropy is enabled up to 8× when supported; explicit atlas texture gradients are used when available, otherwise the shader corrects mip bias and fades subpixel detail. Material assignment for old six-float meshes is inferred from their original palette and surface orientation; instanced parts use explicit part-based material assignment. If WebGL derivatives are unavailable, levels 2+ retain Level 1 graphics.
+
+## Stage 3 — dusk
+
+A warm low directional light, cool sky-driven diffuse/reflection lighting, three texel-snapped cascaded shadow maps (1024², 1024², 512²), PCF filtering and blended splits. The custom WebGL1 equivalent of PMREM is a procedurally generated, GGX-prefiltered 32px environment cubemap, with roughness-dependent mip levels derived from one analytic sky radiance function. Dusk tint is applied to the original sky canvas; scene fog is height-dependent and warm at the horizon. If a shadow framebuffer is unsupported, the previous material stage remains usable; if HDR is unsupported, render directly to display color. Level 0 and 1 still follow their original paths.
+
+## Stage 2–3 verification
+
+- Regression test: Level 0 exact original draw-buffer/camera/game-state hash on eight frames. Level 2→3 fixed simulation and camera serialized states identical. Stage 1/2/3 first-frame draw calls (HDR + instancing): **26 / 27 / 102**; stage 3 includes 75 shadow draws. Same 8,808 supplemental objects.
+- All material/shadow shader variants used by the software renderer compiled and linked on Mesa GLES, with zero GL errors while rendering. Texture borders and cube mip counts verified. The optional gradient extension branch is device-dependent; shader falls back if its compile fails.
+- Browser capture remains available with `capture.mjs`. For the delivered renderer-only comparisons on Linux (no browser binary available), an alternate deterministic actual-GL replay tool is included:
+  ```sh
+  npm install -D @napi-rs/canvas
+  node capture-native.cjs 2 /tmp/taxi2.json
+  python replay-native.py /tmp/taxi2.json /tmp/taxi2.png
+  ```
+  Requires Mesa EGL/GLES, Python Pillow. Repeat with level 1 or 3 for the exact same fixed first simulation frame. This captures the actual game rendering commands and background, not the HTML HUD; it is not a full Chromium screenshot.
+- Performance on real mobile GPUs, browser pixel equivalence, and moving-camera shadow stability still require browser/device testing before release. Main stays untouched until all graphics stages are complete.
