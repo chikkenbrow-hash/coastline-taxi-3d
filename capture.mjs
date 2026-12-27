@@ -20,7 +20,7 @@ try{
   const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,locale:'nl-BE',reducedMotion:'reduce'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
   // Capture-only clock and seeded gameplay PRNG. The deployed game keeps its original random gameplay.
   await page.addInitScript(({seed})=>{let t=0,next=1,state=seed>>>0;const frames=new Map();Math.random=()=>{state=(state+0x6d2b79f5)>>>0;let x=state;x=Math.imul(x^(x>>>15),x|1);x^=x+Math.imul(x^(x>>>7),x|61);return((x^(x>>>14))>>>0)/4294967296};Object.defineProperty(performance,'now',{value:()=>t});window.requestAnimationFrame=cb=>{const id=next++;frames.set(id,cb);return id};window.cancelAnimationFrame=id=>frames.delete(id);window.__taxiClock={tick(n=1){for(let i=0;i<n;i++){t+=1000/60;const pending=[...frames];frames.clear();for(const [,cb]of pending)cb(t)}},now:()=>t};}, {seed});
-  await page.goto(`http://127.0.0.1:${server.address().port}/?level=${level}&view=${view}${args.gradefix!==undefined?'&gradefix='+encodeURIComponent(args.gradefix):''}`,{waitUntil:'load'});
+  await page.goto(`http://127.0.0.1:${server.address().port}/?performance=${args.performance||"full"}&level=${level}&view=${view}${args.gradefix!==undefined?'&gradefix='+encodeURIComponent(args.gradefix):''}`,{waitUntil:'load'});
   await page.evaluate(({mode})=>{document.getElementById(mode==='duel'?'duelStart':'start').click();window.__taxiClock.tick(2)},{mode});
   if(await page.locator('#overlay').isVisible())throw Error('Game did not start');
   // Two startup frames are not simulation time. The first rendered gameplay frame is t=0.
