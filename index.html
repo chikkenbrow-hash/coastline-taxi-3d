@@ -49,7 +49,7 @@ html,body,#game{touch-action:manipulation}#gl,#sky,#controls,#joystick{touch-act
 @media(max-height:440px){#meteorHud{top:76px;width:100px}}@media(max-width:600px) and (min-height:441px){#meteorHud{top:max(185px,calc(env(safe-area-inset-top) + 175px));width:100px}}
 #meteorHud{width:128px;max-width:29vw}#meteorTime{font-size:10px;line-height:1.35;margin-top:3px}#eventTitle{overflow-wrap:anywhere;font-size:10px}@media(max-height:440px){#meteorHud{width:112px;max-width:18vw}}
 #menuScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#overlay[aria-busy=true] button{cursor:wait}#overlay[aria-busy=true] #start{animation:loadingPulse 1s ease-in-out infinite alternate}@keyframes loadingPulse{to{opacity:.74}}@media(prefers-reduced-motion:reduce){#overlay[aria-busy=true] #start{animation:none}}
-</style></head><body><main id="game" tabindex="0"><canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="softgl" style="display:none"></canvas><svg id="menuScene" aria-hidden="true" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="msSky" x2="0" y2="1"><stop stop-color="#418dce"/><stop offset="1" stop-color="#ffd8a1"/></linearGradient><linearGradient id="msSea" x2="0" y2="1"><stop stop-color="#65b7d4"/><stop offset="1" stop-color="#267b93"/></linearGradient><linearGradient id="msRoad" x2="0" y2="1"><stop stop-color="#646c73"/><stop offset="1" stop-color="#343e48"/></linearGradient></defs><path fill="url(#msSky)" d="M0 0H960V600H0Z"/><circle cx="760" cy="125" r="52" fill="#ffe5ab"/><path fill="#92b9b6" d="M0 265L155 127 280 202 380 155 510 262 630 197 770 242 960 146V600H0Z"/><path fill="url(#msSea)" d="M0 272H960V600H0Z"/><path fill="#6ba68c" d="M0 292L265 265 480 297 740 260 960 311V600H0Z"/><path fill="#d2c3ad" d="M0 600L442 282H520L960 600Z"/><path fill="url(#msRoad)" d="M92 600L457 282H507L863 600Z"/><path stroke="#f8cb5a" stroke-width="4" stroke-dasharray="25 22" fill="none" d="M480 290V600"/><g fill="#e1ae83" stroke="#ad8676" stroke-width="2"><path d="M135 350V242H230V350Z"/><path d="M113 247L185 202 247 247Z" fill="#b46d59"/><path d="M684 358V219H794V358Z" fill="#e7c89b"/><path d="M663 223L741 173 816 223Z" fill="#b46d59"/><path d="M805 329V254H901V329Z" fill="#b0ced6"/></g><g fill="#3b6575"><path d="M151 264h20v24h-20zM191 264h20v24h-20zM151 307h20v24h-20zM191 307h20v43h-20zM702 249h23v28h-23zM752 249h23v28h-23zM702 297h23v28h-23zM752 297h23v61h-23zM820 271h21v25h-21zM862 271h21v25h-21z"/></g><g transform="translate(480 490)"><ellipse rx="87" ry="15" cy="49" fill="#182639" opacity=".55"/><rect x="-76" y="12" width="23" height="39" rx="8" fill="#212b33"/><rect x="53" y="12" width="23" height="39" rx="8" fill="#212b33"/><path d="M-65 -3L-40 -41H40L65 -3Z" fill="#f3b92e"/><path d="M-35 -34H35L50 -8H-50Z" fill="#355469"/><rect x="-80" y="-3" width="160" height="43" rx="11" fill="#ffc638"/><rect x="-75" y="15" width="150" height="6" fill="#283650"/><rect x="-71" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="46" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="-22" y="26" width="44" height="10" rx="2" fill="#f8eaca"/><rect x="-18" y="-47" width="36" height="11" rx="3" fill="#ffda50"/></g></svg><div id="hud"><div class="tile"><div class="label">TIJD</div><div class="value" id="time" style="color:#ffdc54">70</div></div><div class="tile"><div class="label">COINS</div><div class="value" id="cash" style="color:#ffdc54">200</div></div><div class="tile"><div class="label">RITTEN</div><div class="value" id="rides">0</div></div></div><div id="tools"><button id="garageBtn" aria-label="Garage en shop" title="Garage en shop">🔧</button><button class="tool" id="pause" aria-label="Pauze">Ⅱ</button><button class="tool" id="full" aria-label="Volledig scherm">⛶</button></div><div id="notice"></div><div id="mission">🟢 Passagier ophalen · 90 m</div><div id="toast"></div><aside id="ejectPanel" aria-label="Springstoel uitdaging"><div class="eject-heading">⚠ SLECHTE PASSAGIER</div><div class="eject-instruction">Druk wanneer de wijzer in het groene vak staat.</div><div class="eject-track" role="img" aria-label="Timingmeter"><div class="eject-zone"></div><div class="eject-needle" id="ejectNeedle"></div></div><button id="ejectBtn" aria-label="Activeer springstoel">⚡ EJECT!</button><div id="ejectResult" role="status">Timing is belangrijk!</div></aside><div id="levelbox"><div class="levelrow"><span id="lvlName">LEVEL 1</span><span id="worldName">SUNSET BAY</span></div><div id="xpbar"><div id="xpfill"></div></div><div id="xptext">0 / 100 XP</div><div id="duelHud"><span id="duelStatus">TAXI DUEL</span><div class="duel-r"><span>JIJ</span><div class="duelTrack"><i id="duelPlayerFill"></i></div><span id="duelPlayerPct">0%</span></div><div class="duel-r"><span>BOT</span><div class="duelTrack"><i id="duelBotFill"></i></div><span id="duelBotPct">0%</span></div></div></div><div id="challengeHud"><span class="challenge-label">BONUSMISSIE</span><span id="challengeProgress"></span><div id="challengeName"></div><div id="challengeTrack"><i id="challengeFill"></i></div></div><aside id="meteorHud"><b id="eventTitle">☄️ METEOR RUSH</b><div id="meteorCount">0/5 kristallen</div><div id="meteorTime"></div><div id="meteorTrack"><i id="meteorFill"></i></div></aside><div id="eventBanner" role="status"></div><div id="levelFlash"></div><aside id="drillPanel"><b>🔥 HIGHWAY DRILLER</b><div id="drillStatus"></div><button id="drillBtn"></button></aside><aside id="morphPanel" aria-label="Volt Morph krachten"><div id="morphLabel">VOLT MORPH X</div><div class="morph-actions"><button id="scanBtn">📡 SCAN</button><button id="morphBtn">🤖 ROBOT</button><button id="pulseBtn">⚡ PULSE</button></div></aside><div id="speedometer"><div id="speed">0</div><div class="label">KM/U</div><div class="nitro-label">NITRO <span id="nitroPct">100%</span></div><div class="boostbar"><div id="boostfill"></div></div></div><div id="controls"><div id="joystick"><div id="stick">‹ ›</div></div><div class="actions"><button class="action jump" data-key="jump">↑<small>JUMP</small></button><button class="action turbo" data-key="turbo">ϟ<small>TURBO</small></button><button class="action brake" data-key="brake">■<small>REM</small></button><button class="action gas" data-key="gas">▲<small>GAS</small></button></div></div><div class="overlay" id="overlay"><div class="edition">TRUE 3D · DELUXE</div><div class="title">COASTLINE<span>TAXI</span></div><div id="intro">Race door de wereld! Haal passagiers op, pak coins, spring door stuntringen en voltooi bonusmissies.</div><button id="start">▶ START GAME</button><button id="duelStart">🏁 TAXI DUEL</button><button id="menuGarage">🔧 GARAGE & SHOP</button><label id="graphicsLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">BEELDKWALITEIT <select id="graphicsChoice" aria-label="Beeldkwaliteit" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="0">0 · Origineel</option><option value="1">1 · Stad</option><option value="2">2 · Materialen</option><option value="3">3 · Avond</option><option value="4">4 · Schaduwen</option><option value="5">5 · Nat wegdek</option><option value="6">6 · Nacht</option><option value="7">7 · Mist</option><option value="8">8 · Regen</option><option value="9">9 · Filmisch</option></select></label><label id="performanceLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">PRESTATIES <select id="performanceChoice" aria-label="Prestaties" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="smooth">Vloeiend (aanbevolen)</option><option value="full">Ultra (snelle pc)</option></select></label><div id="graphicsStatus" style="font-size:11px;color:#bfd6ea;display:none"></div><div class="hint">Joystick + gas, rem, turbo en jump</div></div><section id="garage" aria-label="Garage en shop"><div class="garage-head"><div><div class="garage-sub">COASTLINE CUSTOMS</div><div class="garage-title">Mijn garage</div></div><div class="wallet">🟡 <span id="wallet">200</span></div><button id="garageClose" aria-label="Sluiten">×</button></div><nav class="garage-tabs"><button class="gtab active" data-tab="cars">AUTO'S</button><button class="gtab" data-tab="style">CUSTOMIZE</button><button class="gtab" data-tab="upgrades">UPGRADES</button><button class="gtab" data-tab="worlds">WERELDEN</button></nav><div class="garage-content" id="garageContent"></div><div id="garageStatus" role="status"></div><div class="garage-foot">Verdien coins met ritten en sprongen. Geen echt geld nodig.</div></section></main><script src="./graphics-upgrade.js?v=14"></script><script>
+</style></head><body><main id="game" tabindex="0"><canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="softgl" style="display:none"></canvas><svg id="menuScene" aria-hidden="true" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="msSky" x2="0" y2="1"><stop stop-color="#418dce"/><stop offset="1" stop-color="#ffd8a1"/></linearGradient><linearGradient id="msSea" x2="0" y2="1"><stop stop-color="#65b7d4"/><stop offset="1" stop-color="#267b93"/></linearGradient><linearGradient id="msRoad" x2="0" y2="1"><stop stop-color="#646c73"/><stop offset="1" stop-color="#343e48"/></linearGradient></defs><path fill="url(#msSky)" d="M0 0H960V600H0Z"/><circle cx="760" cy="125" r="52" fill="#ffe5ab"/><path fill="#92b9b6" d="M0 265L155 127 280 202 380 155 510 262 630 197 770 242 960 146V600H0Z"/><path fill="url(#msSea)" d="M0 272H960V600H0Z"/><path fill="#6ba68c" d="M0 292L265 265 480 297 740 260 960 311V600H0Z"/><path fill="#d2c3ad" d="M0 600L442 282H520L960 600Z"/><path fill="url(#msRoad)" d="M92 600L457 282H507L863 600Z"/><path stroke="#f8cb5a" stroke-width="4" stroke-dasharray="25 22" fill="none" d="M480 290V600"/><g fill="#e1ae83" stroke="#ad8676" stroke-width="2"><path d="M135 350V242H230V350Z"/><path d="M113 247L185 202 247 247Z" fill="#b46d59"/><path d="M684 358V219H794V358Z" fill="#e7c89b"/><path d="M663 223L741 173 816 223Z" fill="#b46d59"/><path d="M805 329V254H901V329Z" fill="#b0ced6"/></g><g fill="#3b6575"><path d="M151 264h20v24h-20zM191 264h20v24h-20zM151 307h20v24h-20zM191 307h20v43h-20zM702 249h23v28h-23zM752 249h23v28h-23zM702 297h23v28h-23zM752 297h23v61h-23zM820 271h21v25h-21zM862 271h21v25h-21z"/></g><g transform="translate(480 490)"><ellipse rx="87" ry="15" cy="49" fill="#182639" opacity=".55"/><rect x="-76" y="12" width="23" height="39" rx="8" fill="#212b33"/><rect x="53" y="12" width="23" height="39" rx="8" fill="#212b33"/><path d="M-65 -3L-40 -41H40L65 -3Z" fill="#f3b92e"/><path d="M-35 -34H35L50 -8H-50Z" fill="#355469"/><rect x="-80" y="-3" width="160" height="43" rx="11" fill="#ffc638"/><rect x="-75" y="15" width="150" height="6" fill="#283650"/><rect x="-71" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="46" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="-22" y="26" width="44" height="10" rx="2" fill="#f8eaca"/><rect x="-18" y="-47" width="36" height="11" rx="3" fill="#ffda50"/></g></svg><div id="hud"><div class="tile"><div class="label">TIJD</div><div class="value" id="time" style="color:#ffdc54">70</div></div><div class="tile"><div class="label">COINS</div><div class="value" id="cash" style="color:#ffdc54">200</div></div><div class="tile"><div class="label">RITTEN</div><div class="value" id="rides">0</div></div></div><div id="tools"><button id="garageBtn" aria-label="Garage en shop" title="Garage en shop">🔧</button><button class="tool" id="pause" aria-label="Pauze">Ⅱ</button><button class="tool" id="full" aria-label="Volledig scherm">⛶</button></div><div id="notice"></div><div id="mission">🟢 Passagier ophalen · 90 m</div><div id="toast"></div><aside id="ejectPanel" aria-label="Springstoel uitdaging"><div class="eject-heading">⚠ SLECHTE PASSAGIER</div><div class="eject-instruction">Druk wanneer de wijzer in het groene vak staat.</div><div class="eject-track" role="img" aria-label="Timingmeter"><div class="eject-zone"></div><div class="eject-needle" id="ejectNeedle"></div></div><button id="ejectBtn" aria-label="Activeer springstoel">⚡ EJECT!</button><div id="ejectResult" role="status">Timing is belangrijk!</div></aside><div id="levelbox"><div class="levelrow"><span id="lvlName">LEVEL 1</span><span id="worldName">SUNSET BAY</span></div><div id="xpbar"><div id="xpfill"></div></div><div id="xptext">0 / 100 XP</div><div id="duelHud"><span id="duelStatus">TAXI DUEL</span><div class="duel-r"><span>JIJ</span><div class="duelTrack"><i id="duelPlayerFill"></i></div><span id="duelPlayerPct">0%</span></div><div class="duel-r"><span>BOT</span><div class="duelTrack"><i id="duelBotFill"></i></div><span id="duelBotPct">0%</span></div></div></div><div id="challengeHud"><span class="challenge-label">BONUSMISSIE</span><span id="challengeProgress"></span><div id="challengeName"></div><div id="challengeTrack"><i id="challengeFill"></i></div></div><aside id="meteorHud"><b id="eventTitle">☄️ METEOR RUSH</b><div id="meteorCount">0/5 kristallen</div><div id="meteorTime"></div><div id="meteorTrack"><i id="meteorFill"></i></div></aside><div id="eventBanner" role="status"></div><div id="levelFlash"></div><aside id="drillPanel"><b>🔥 HIGHWAY DRILLER</b><div id="drillStatus"></div><button id="drillBtn"></button></aside><aside id="morphPanel" aria-label="Volt Morph krachten"><div id="morphLabel">VOLT MORPH X</div><div class="morph-actions"><button id="scanBtn">📡 SCAN</button><button id="morphBtn">🤖 ROBOT</button><button id="pulseBtn">⚡ PULSE</button></div></aside><div id="speedometer"><div id="speed">0</div><div class="label">KM/U</div><div class="nitro-label">NITRO <span id="nitroPct">100%</span></div><div class="boostbar"><div id="boostfill"></div></div></div><div id="controls"><div id="joystick"><div id="stick">‹ ›</div></div><div class="actions"><button class="action jump" data-key="jump">↑<small>JUMP</small></button><button class="action turbo" data-key="turbo">ϟ<small>TURBO</small></button><button class="action brake" data-key="brake">■<small>REM</small></button><button class="action gas" data-key="gas">▲<small>GAS</small></button></div></div><div class="overlay" id="overlay"><div class="edition">TRUE 3D · DELUXE</div><div class="title">COASTLINE<span>TAXI</span></div><div id="intro">Race door de wereld! Haal passagiers op, pak coins, spring door stuntringen en voltooi bonusmissies.</div><button id="start">▶ START GAME</button><button id="duelStart">🏁 TAXI DUEL</button><button id="menuGarage">🔧 GARAGE & SHOP</button><label id="graphicsLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">BEELDKWALITEIT <select id="graphicsChoice" aria-label="Beeldkwaliteit" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="0">0 · Origineel</option><option value="1">1 · Stad</option><option value="2">2 · Materialen</option><option value="3">3 · Avond</option><option value="4">4 · Schaduwen</option><option value="5">5 · Nat wegdek</option><option value="6">6 · Nacht</option><option value="7">7 · Mist</option><option value="8">8 · Regen</option><option value="9">9 · Filmisch</option></select></label><label id="performanceLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">PRESTATIES <select id="performanceChoice" aria-label="Prestaties" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="smooth">Vloeiend (aanbevolen)</option><option value="full">Ultra (snelle pc)</option></select></label><div id="graphicsStatus" style="font-size:11px;color:#bfd6ea;display:none"></div><div class="hint">Joystick + gas, rem, turbo en jump</div></div><section id="garage" aria-label="Garage en shop"><div class="garage-head"><div><div class="garage-sub">COASTLINE CUSTOMS</div><div class="garage-title">Mijn garage</div></div><div class="wallet">🟡 <span id="wallet">200</span></div><button id="garageClose" aria-label="Sluiten">×</button></div><nav class="garage-tabs"><button class="gtab active" data-tab="cars">AUTO'S</button><button class="gtab" data-tab="style">CUSTOMIZE</button><button class="gtab" data-tab="upgrades">UPGRADES</button><button class="gtab" data-tab="worlds">WERELDEN</button></nav><div class="garage-content" id="garageContent"></div><div id="garageStatus" role="status"></div><div class="garage-foot">Verdien coins met ritten en sprongen. Geen echt geld nodig.</div></section></main><script src="./graphics-upgrade.js?v=15"></script><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),root=$('game'),cv=$('gl'),sky=$('sky'),fc=$('softgl');let sc=null,softctx=null,gl=null,engineReady=false,engineStarting=false;
 // Graphics stages are optional; the original renderer and game logic remain intact.
 let gfx=null,enhancedLast=false,softCombined=null,softCombinedKey=null,mobileScale=1.0,slowFrames=0,verySlowFrames=0;const GFX=window.TaxiGraphics;
@@ -627,22 +627,171 @@ function fleet(){return FLEETS[profile.world]||FLEETS.bay}
 let fleetSerial=0;
 function makeTraffic(pos,index,lane){let f=fleet(),i=Math.abs(index)%f.types.length,k=f.types[i],v=VEHICLES[k],c=v.fixedColor||f.colors[(Math.abs(index)*3+i+Math.floor(Math.abs(index)/f.types.length))%f.colors.length];if(k==='doubledeck')c='#ca303d';if(k==='taxi'){c=profile.world==='uk'?'#222b32':profile.world==='bay'?'#ffcb32':profile.world==='neon'?'#e6e9e8':profile.world==='egypt'?'#ead9aa':c}return {z:pos,lane:lane??(rand(index+7)>.5?2.45:-2.45),vel:v.v*.77+rand(index+79)*2.8,color:c,kind:k}}
 function seedTraffic(){traffic=[];fleetSerial=0;for(let i=0;i<12;i++){let pos=z+33+i*Math.max(16,23-(profile.level-1)*.5)+rand(i)*10;traffic.push(makeTraffic(pos,fleetSerial++))}}
-function trafficVehicle(t,player=false){let v=VEHICLES[t.kind]||VEHICLES.sedan,c=t.color,w=v.w,l=v.l,h=v.h,r=v.r,shape=v.shape;let z=t.z,x=mid(z)+t.lane,ground=hill(z)+(player?jump:0),forward=norm([(mid(z+1)-mid(z-1))/2,(hill(z+1.2)-hill(z-1.2))/2.4,1]),right=norm(cross([0,1,0],forward)),up=norm(cross(forward,right)),roll=t.roll||0,cs=Math.cos(roll),sn=Math.sin(roll),dir=t.reverse?-1:1,origin=[x,ground+.055+Math.abs(sn)*w*.62,z];transform=p=>origin.map((val,i)=>val+right[i]*(p[0]*cs-p[1]*sn)*dir+up[i]*(p[0]*sn+p[1]*cs)+forward[i]*p[2]*dir);
-if(t.kind==='riksha'||t.kind==='tuktuk'){let front=l*.5,back=-front;wheel(0,r,front-.22,r,.22,'#a5bac4');for(let side of [-1,1])wheel(side*w*.45,r,back+.44,r,.23,'#a5bac4');box(0,.27,-.23,w,.45,l*.70,c);box(0,.40,front-.33,w*.55,.60,.48,c);box(0,.64,-.42,w*.78,.24,.70,'#394957');for(let side of [-1,1]){box(side*w*.43,.70,-.83,.07,1.05,.08,'#9bafb4');beam([side*w*.32,.75,front-.43],[side*w*.42,h-.14,.38],.045,'#b7c8ce')}box(0,h-.16,-.25,w*.99,.16,l*.79,t.kind==='riksha'?'#e4be42':'#34445a');quad([-w*.3,.94,front-.51],[w*.3,.94,front-.51],[w*.39,h-.18,.38],[-w*.39,h-.18,.38],'#8db8c6');box(0,.80,front-.07,.25,.16,.045,'#fff2b6');for(let side of [-1,1])box(side*w*.31,.53,back+.04,.20,.12,.04,'#de4841');transform=null;return}
-let front=l*.5,back=-front,bodyY=r*.87,bodyH=shape==='sport'?.42:shape==='bus'?.53:.54,bodyTop=bodyY+bodyH,glass='#80a8b8',darkglass='#37596e';for(let side of [-1,1])for(let q of [-1,1])wheel(side*w*.48,r,q*l*.32,r,.31,shape==='sport'?'#c5c6ce':'#a5bac4');let detail=v.detail||'',curved=GFX?.LEVEL>=2&&!['bus','van','kei','suv','pickup'].includes(shape)&&Math.abs(z-(camBasis?.cam?.[2]??z))<48;
-if(curved){
- normalTransform=n=>norm(right.map((_,i)=>right[i]*(n[0]*cs-n[1]*sn)*dir+up[i]*(n[0]*sn+n[1]*cs)+forward[i]*n[2]*dir));
- const sport=shape==='sport',hatch=shape==='hatch',cab=detail==='cab',kind=sport?'wedge':hatch?'hatch':cab?'luxury':'classic',half=l*.5,axle=l*.32*2.025/half;
- const hull=coachHull(w,[.92,1,1,.86,bodyY,bodyTop,r,axle],kind,half,true);
- drawCoachHull(hull,c);drawCoachCabin(w,bodyTop-.015,h,l*(cab?.65:detail==='wagon'?.67:hatch?.63:sport?.53:.57),hatch?-l*.07:0,kind,c,true);
- const [rw]=hull.section(-half),[fw]=hull.section(half);
- for(let side of [-1,1]){let a=side<0?-rw*.95:rw*.35,b=side<0?-rw*.35:rw*.95;coachBand(a,b,bodyY+.24,.095,-half-.052,.21*half/2.025,rw,'#e54b43',4,.012,4);let fa=side<0?-fw*.92:fw*.33,fb=side<0?-fw*.33:fw*.92;coachBand(fa,fb,bodyY+.23,.08,half+.051,.21*half/2.025,fw,'#fff0c8',5,.01,4)}
- if(shape==='taxi')box(0,h+.025,0,w*.45,.12,.27,'#f9df66');
- if(sport){box(0,bodyTop+.22,back+.20,w*.94,.065,.23,'#26323c');for(let s of [-1,1])box(s*w*.28,bodyTop,back+.20,.08,.23,.08,'#26323c')}
- box(0,bodyY+.12,back-.08,.32,.11,.015,'#eae5d0');
- normalTransform=null;transform=null;return;
+/* All computer-driven vehicles share a lightweight rounded coachwork library.
+ * Cached local-space lofts preserve the original vehicle dimensions and physics. */
+const botMeshes=new Map();
+function botLoft(v,part,near,three=false){
+ const key=[v.name,part,near,three].join('|');if(botMeshes.has(key))return botMeshes.get(key);
+ const {w,l,h,r,shape}=v,detail=v.detail||'',sport=shape==='sport',tall=['bus','van','kei','suv'].includes(shape),bus=shape==='bus',pickup=shape==='pickup',cab=detail==='cab',wagon=detail==='wagon',base=r*.87,deck=base+(sport?.42:bus?.53:.54);
+ let len=l,cz=0,lo=base,hi=deck,ww=w,keys,arch=true;
+ if(part==='lower'){
+  keys=[[-1,.85,sport?.77:.87],[-.90,.96,.96],[-.62,1,1],[0,.99,.99],[.62,1,1],[.90,.96,sport?.79:.94],[1,.83,sport?.63:.80]];
+  if(bus)keys=[[-1,.94,.96],[-.92,1,1],[0,1,1],[.92,1,1],[1,.94,.96]];
+  if(three){len=l*.79;cz=-l*.09;lo=.25;hi=.72;keys=[[-1,.88,.84],[-.83,1,1],[0,1,1],[.65,.78,.94],[1,.63,.91]];}
+ }else if(part==='bed'){
+  len=l*.40;cz=-l*.275;lo=deck-.015;hi=deck+.26;ww=w*.97;arch=false;
+  keys=[[-1,.95,.93],[-.85,1,1],[0,1,1],[.85,1,1],[1,.95,.93]];
+ }else if(part==='canopy'){
+  arch=false;lo=h-.21;hi=h;len=l*.80;cz=-l*.08;ww=w*.98;
+  keys=[[-1,.87,.72],[-.82,1,1],[0,1,1],[.82,1,1],[1,.86,.75]];
+ }else{
+  arch=false;lo=deck-.025;hi=h;ww=w*(bus?.97:tall?.91:pickup?.88:.86);
+  len=l*(bus?.975:shape==='van'?.88:shape==='kei'?.82:shape==='suv'?.72:pickup?.48:cab?.71:wagon?.73:shape==='hatch'?.65:sport?.53:.61);
+  cz=pickup?l*.13:shape==='hatch'?-l*.075:shape==='suv'?-l*.035:0;
+  if(bus||shape==='van'||shape==='kei') keys=[[-1,.92,.72],[-.91,.99,.93],[-.72,1,1],[0,1,1],[.66,.99,1],[.89,.94,.85],[1,.89,.53]];
+  else if(shape==='suv'||pickup||cab||wagon) keys=[[-1,.84,.12],[-.90,.96,.64],[-.72,1,.95],[-.36,1,1],[.22,.99,1],[.56,.96,.90],[.84,.90,.46],[1,.80,.02]];
+  else keys=[[-1,.83,.03],[-.84,.94,.45],[-.56,1,.88],[-.22,1,1],[.23,1,.99],[.55,.96,.84],[.81,.90,.40],[1,.79,.02]];
+ }
+ const sec=part==='upper'&&(bus||shape==='van'||shape==='kei')?[[.85,0],[.985,.12],[1,.31],[1,.49],[.99,.64],[.96,.79],[.89,.91],[.67,.985],[0,1]]:part==='upper'&&tall?[[.82,0],[.96,.16],[1,.36],[.99,.57],[.94,.76],[.81,.92],[0,1]]:[[.82,0],[.97,.13],[1,.38],[.97,.65],[.86,.86],[.65,.97],[0,1]];
+ // Include exact glass borders and pillars. Fewer longitudinal samples in far LOD.
+ let zs=keys.map(k=>k[0]);
+ if(part==='lower'&&arch&&!three){for(let a of [-.64,.64])for(let q of (near?[-1,-.72,0,.72,1]:[-1,0,1]))zs.push(a+q*(2*r+.07)/l);}
+ if(part==='upper'){let n=bus?5:shape==='van'?3:2;
+  for(let i=0;i<n;i++){let a=-.77+i*1.54/n,b=a+1.54/n;zs.push(a+.035,b-.035);}
+  if(near)zs.push(-.53,.52);
+ }
+ zs=zs.filter(x=>x>=-1&&x<=1).sort((a,b)=>a-b).filter((x,i,a)=>i===0||x-a[i-1]>.024);zs[0]=-1;zs[zs.length-1]=1;
+ const levels=sec.slice(0,-1).reverse().map(([x,y])=>[-x,y]).reverse().concat(sec.slice().reverse());
+ // Left outer sill -> crown -> right outer sill; no coincident center vertices.
+ const at=(z,u)=>{
+  let [xr,yr]=levels[u],width=coachSpline(keys,z,1)*ww*.5,top=lo+(hi-lo)*coachSpline(keys,z,2);
+  let edge=lo;let zz=cz+z*len*.5;
+  if(arch&&!three){for(let a of [-l*.32,l*.32]){let d=Math.abs(zz-a),rr=r+.04;if(d<rr)edge=Math.max(edge,Math.min(top-.09,r+.025+Math.sqrt(rr*rr-d*d)));}}
+  const rounded=(bus?.10:tall?.14:.18)*Math.pow(Math.max(0,(Math.abs(z)-.70)/.30),2)*xr*xr;
+  return[xr*width,mix(edge,top,yr),zz-Math.sign(z)*rounded];
+ };
+ const us=levels.map((_,i)=>i),grid=coachGrid(us,zs,at),faces=[];
+ const add=(a,b,c,d,role,shade=1)=>faces.push([a,b,c,d,role,shade]);
+ for(let j=0;j<zs.length-1;j++)for(let i=0;i<us.length-1;i++){
+  const z=(zs[j]+zs[j+1])*.5,yr=(levels[i][1]+levels[i+1][1])*.5,xr=Math.abs((levels[i][0]+levels[i+1][0])*.5);
+  let role='paint';
+  if(part==='upper'){
+   let n=bus?5:shape==='van'?3:2,slot=(z+.77)/1.54*n,within=slot-Math.floor(slot);
+   let side=xr>.72&&z>-.75&&z<.75&&within>.045&&within<.955;
+   let windowHeight=v.name==='Dubbeldekker'?(yr>.16&&yr<.47||yr>.64&&yr<.89):yr>.34&&yr<(bus?.82:.91);
+   let wind=(!bus&&shape!=='van'&&shape!=='kei'&&Math.abs(z)>.53&&Math.abs(z)<.91&&xr<.80&&yr>.56);
+   if(side&&windowHeight||wind)role='glass';
+   else if(side&&yr>.23&&yr<.92)role='trim';
+  }
+  if(part==='lower'&&yr<.14)role='trim';
+  add(grid[j][i],grid[j][i+1],grid[j+1][i+1],grid[j+1][i],role);
+ }
+ // Caps use paired height bands, keeping the tall vehicles' glass and bodywork flush.
+ for(let j of [0,zs.length-1]){
+  let s=j===0?-1:1,row=grid[j],n=(row.length-1)/2;
+  const cap=vtx=>({p:vtx.p,n:norm([vtx.n[0]*.32,vtx.n[1]*.32,s])});
+  for(let i=0;i<n;i++){
+   let yr=(levels[i][1]+levels[i+1][1])*.5,role=part==='upper'&&(bus||shape==='van'||shape==='kei')&&(v.name==='Dubbeldekker'?(yr>.16&&yr<.47||yr>.64&&yr<.89):yr>.34&&yr<.82)?'glass':'paint';
+   add(cap(row[i]),cap(row[row.length-1-i]),cap(row[row.length-2-i]),cap(row[i+1]),role,.98);
+  }
+ }
+ if(part==='lower')for(let j=0;j<grid.length-1;j++){let a=grid[j][0],b=grid[j].at(-1),c=grid[j+1].at(-1),d=grid[j+1][0];const down=v=>({p:v.p,n:[0,-1,0]});add(down(a),down(b),down(c),down(d),'trim');}
+ if(botMeshes.size>240)botMeshes.clear();botMeshes.set(key,faces);return faces;
 }
-if(['wedge','ev','muscle','drift'].includes(detail)){let rings=[[-l*.5,w*.81,bodyTop*.85],[-l*.30,w,bodyTop],[l*.30,w,bodyTop],[l*.50,w*.73,bodyTop*.78]];for(let i=0;i<3;i++){let a=rings[i],b=rings[i+1],pt=(q,s,t)=>[s*q[1]/2,t?q[2]:bodyY,q[0]];quad(pt(a,-1,1),pt(a,1,1),pt(b,1,1),pt(b,-1,1),c);for(let side of [-1,1])quad(pt(a,side,0),pt(b,side,0),pt(b,side,1),pt(a,side,1),c,.86)}for(let i of [0,3]){let q=rings[i];flatRect(0,bodyY,q[0],q[1],q[2]-bodyY,c)}}else box(0,bodyY,0,w,bodyH,l,c);box(0,bodyY+.02,back-.045,w*.94,.11,.08,'#a4a9a9');box(0,bodyY+.02,front+.045,w*.94,.11,.08,'#a4a9a9');
+function drawBotLoft(v,part,near,c,three=false){
+ const colors={paint:c,glass:'#426477',trim:'#283139'},tags={paint:-1,glass:-2,trim:-5};
+ for(let [a,b,d,e,role,k] of botLoft(v,part,near,three))coachQuad(a,b,d,e,colors[role],tags[role],k);
+}
+function botWheel(x,y,z,r,width,near){
+ const n=near?16:10,ring=near?[[-.50,.76],[-.47,.94],[-.32,1],[.32,1],[.47,.94],[.50,.76]]:[[-.50,.80],[-.32,1],[.32,1],[.50,.80]];
+ const p=(i,j)=>{let a=i*2*Math.PI/n,[s,k]=ring[j],ca=Math.cos(a),sa=Math.sin(a);return{p:[x+s*width,y+ca*r*k,z+sa*r*k],n:norm([Math.sign(s)*(j===0||j===ring.length-1?.77:j===1||j===ring.length-2?.42:0),ca,sa])}};
+ for(let i=0;i<n;i++)for(let j=0;j<ring.length-1;j++)coachQuad(p(i,j),p(i+1,j),p(i+1,j+1),p(i,j+1),'#22282f',-4);
+ for(let side of [-1,1]){const xx=x+side*width*.505,at=(i,k)=>({p:[xx,y+Math.cos(i*2*Math.PI/n)*r*k,z+Math.sin(i*2*Math.PI/n)*r*k],n:[side,0,0]}),center={p:[xx,y,z],n:[side,0,0]};
+ for(let i=0;i<n;i++){coachQuad(at(i,.75),at(i+1,.75),at(i+1,.57),at(i,.57),'#22282f',-4);coachTri(at(i,.57),at(i+1,.57),center,i%2?'#8f9da5':'#b8c2c9',-3);}}
+}
+function roundedBot(v,t,near){
+ const {w,l,h,r,shape}=v,c=t.color||'#b7b9b8',detail=v.detail||'',front=l*.5,back=-front,bodyY=r*.87,bodyTop=bodyY+(shape==='sport'?.42:shape==='bus'?.53:.54),three=t.kind==='riksha'||t.kind==='tuktuk';
+ if(three){
+  drawBotLoft(v,'lower',near,c,true);
+  botWheel(0,r,front-.22,r,.22,near);for(let s of [-1,1])botWheel(s*w*.43,r,back+.44,r,.23,near);
+  drawBotLoft(v,'canopy',near,t.kind==='riksha'?'#d9b746':'#34445a',true);
+  for(let s of [-1,1]){beam([s*w*.38,.67,-l*.30],[s*w*.40,h-.18,-l*.31],.045,'#a1aeb2');beam([s*w*.28,.69,l*.23],[s*w*.39,h-.20,l*.27],.045,'#a1aeb2');}
+  const wind=p=>({p,n:[0,.12,.99]});coachQuad(wind([-w*.27,.84,l*.26]),wind([w*.27,.84,l*.26]),wind([w*.38,h-.22,l*.27]),wind([-w*.38,h-.22,l*.27]),'#547b8b',-2);
+  coachEllipsoid(0,.70,front-.10,w*.18,.12,.08,'#fff0c8',5,8,4);
+  for(let s of [-1,1])coachEllipsoid(s*w*.27,.48,back+.08,.08,.07,.045,'#e54b43',4,8,3);
+  return;
+ }
+ drawBotLoft(v,'lower',near,c);drawBotLoft(v,'upper',near,c);
+ for(let side of [-1,1])for(let q of [-1,1])botWheel(side*w*.445,r,q*l*.32,r,Math.min(.33,w*.17),near);
+ if(shape==='pickup'){
+  // Open cargo bed: floor, side rails and rounded tailgate (not a solid rectangular roof).
+  beveledPanel(0,bodyTop-.01,-l*.275,w*.78,.045,l*.40,'#313b41',.018,-5);
+  for(let s of [-1,1])beveledPanel(s*w*.45,bodyTop,-l*.275,w*.105,.25,l*.40,c,.032,-1);
+  beveledPanel(0,bodyTop,-l*.465,w*.93,.25,.13,c,.035,-1);
+ }
+ const half=w*.5,curve=shape==='bus'?.08:.17,wide=shape==='bus'?.94:.87,steps=near?6:3;
+ // Rounded fascia, inset lights, chrome/black sill and an actual license plate.
+ coachBand(-half*.89,half*.89,bodyY+.015,.095,back-.045,curve,half,'#343c42',-5,.018,steps);
+ coachBand(-half*.89,half*.89,bodyY+.015,.095,front+.045,curve,half,'#343c42',-5,.018,steps);
+ for(let s of [-1,1]){
+  const a=s<0?-half*wide:half*.36,b=s<0?-half*.36:half*wide;
+  coachBand(a,b,bodyY+.25,.12,back-.06,curve,half,'#b52f3b',-2,.022,steps);
+  coachBand(a+.01,b-.01,bodyY+.28,.048,back-.081,curve,half,'#ef4e48',4,.012,steps);
+  coachBand(a,b,bodyY+.24,.105,front+.062,curve,half,'#e4f0e2',5,.016,steps);
+  if(near){coachEllipsoid(s*w*.465,Math.min(h-.12,bodyTop+.19),l*.13,.09,.055,.12,c,-1,8,3);}
+ }
+ beveledPanel(0,bodyY+.12,back-.055,.34,.11,.025,'#eae5d0',.008,-6);
+ if(shape==='taxi'){
+  beveledPanel(0,h+.016,0,w*.45,.13,.29,'#f9df66',.035,6);
+  if(near)for(let s of [-1,1])for(let j=0;j<6;j++){let zz=-l*.24+j*l*.08;quad([s*w*.49,bodyY+.24,zz],[s*w*.49,bodyY+.24,zz+l*.08],[s*w*.49,bodyY+.31,zz+l*.08],[s*w*.49,bodyY+.31,zz],j%2?'#e1ddc7':'#292e35');}
+ }
+ if(shape==='sport'||detail==='drift'||detail==='wedge'){
+  if(detail==='drift'||detail==='wedge'||t.kind==='sport'||t.kind==='hellRacer'){for(let s of [-1,1])beveledPanel(s*w*.28,bodyTop-.02,back+.25,.075,.22,.10,'#343c42',.018,-5);beveledPanel(0,bodyTop+.16,back+.25,w*.87,.07,.22,'#303a43',.024,-5);}
+ }
+ if(['racks','safari','snow'].includes(detail)||shape==='suv'){
+  for(let s of [-1,1])beveledPanel(s*w*.31,h+.015,0,.075,.065,l*.40,'#35424a',.017,-5);
+  if(detail==='snow')beveledPanel(0,h+.085,0,w*.51,.10,l*.27,'#d7e1df',.035,-6);
+  if(detail==='safari')coachEllipsoid(0,bodyTop+.30,back+.07,.29,.29,.12,'#27313a',-4,10,5);
+ }
+ if(detail==='ev')coachBand(-half*.52,half*.52,bodyY+.42,.035,back-.060,curve,half,'#ec5659',4,.01,steps);
+ if(detail==='chrome'||detail==='muscle'||detail==='cab')coachBand(-half*.45,half*.45,bodyY+.18,.18,front+.065,curve,half,'#87969b',-3,.012,steps);
+ if(detail==='busline'||detail==='tram'){for(let s of [-1,1])beveledPanel(s*w*.488,bodyY+.31,0,.022,.09,l*.85,'#e9dcc0',.008,-6);}
+ if(detail==='tram'){beveledPanel(0,h+.02,0,w*.65,.10,l*.63,'#e2d5b9',.025,-6);beam([0,h+.12,-.55],[0,h+.56,.15],.055,'#3b4347');beam([0,h+.56,.15],[0,h+.14,.70],.055,'#3b4347');}
+ if(detail==='driller'){drillNose(w,front+.10,.76);drillArmor(w,bodyTop,front,back,h);beveledPanel(0,h+.04,.3,w*.73,.12,.20,'#ffb242',.024,6);}
+ if(detail==='tow'){beveledPanel(0,h+.06,.4,w*.74,.13,.22,'#ffbd42',.03,6);beam([0,bodyTop,-.25],[0,h+.72,-l*.32],.21,'#d7c2a8');beam([0,h+.72,-l*.32],[0,h+.50,back-.28],.13,'#c7ab88');beam([0,h+.5,back-.28],[0,.65,back-.28],.055,'#3a393c');}
+ if(detail==='hell'){for(let s of [-1,1])beam([s*w*.33,h-.15,back+.35],[s*w*.53,h+.32,back+.08],.095,'#fb6a2c');coachBand(-half*.75,half*.75,bodyY+.11,.06,front+.06,curve,half,'#ff6e2b',4,.01,steps);}
+}
+// Cache complete local-space vehicle meshes, including wheels and accessories.
+// The frame loop only transforms positions/normals: no repeated spline or tire construction.
+const botRenderCache=new Map();
+function drawCachedBot(v,t,near){
+ const gpu=!!nightTags,key=[t.kind,t.color,near,gpu].join('|');let mesh=botRenderCache.get(key);
+ if(!mesh){
+  const saved=[verts,nightTags,nightSources,transform,normalTransform];let data,tags;
+  try{verts=[];nightTags=gpu?[]:null;nightSources=null;transform=p=>p;normalTransform=null;roundedBot(v,t,near);data=new Float32Array(verts);tags=nightTags?new Float32Array(nightTags):null;}
+  finally{[verts,nightTags,nightSources,transform,normalTransform]=saved;}
+  mesh={data,tags};if(botRenderCache.size>=48)botRenderCache.delete(botRenderCache.keys().next().value);botRenderCache.set(key,mesh);
+ }
+ const normals=new Map(),data=mesh.data;
+ for(let i=0;i<data.length;i+=6){
+  const p=transform([data[i],data[i+1],data[i+2]]);verts.push(p[0],p[1],p[2],data[i+3],data[i+4],data[i+5]);
+  if(gpu){const raw=mesh.tags[i/6];if(raw<COACH_PACK){nightTags.push(raw);continue;}let tag=normals.get(raw);if(tag===undefined){const [mat,n]=coachDecode(raw);tag=coachEncode(mat,normalTransform(n));normals.set(raw,tag);}nightTags.push(tag);}
+ }
+ if(nightSources&&near){
+  const three=t.kind==='riksha'||t.kind==='tuktuk',y=v.r*.87+.3;
+  for(let side of (three?[0]:[-1,1]))for(let f of [-1,1]){
+   const x=side*v.w*.32,z=f*v.l*.5,p=transform([x,y,z]),dir=norm(sub(transform([x,y-.05,z+f]),p));nightSources.push({p,dir,tag:f===1?5:4});
+  }
+ }
+}
+function trafficVehicle(t,player=false){let v=VEHICLES[t.kind]||VEHICLES.sedan,c=t.color,w=v.w,l=v.l,h=v.h,r=v.r,shape=v.shape;let z=t.z,x=mid(z)+t.lane,ground=hill(z)+(player?jump:0),forward=norm([(mid(z+1)-mid(z-1))/2,(hill(z+1.2)-hill(z-1.2))/2.4,1]),right=norm(cross([0,1,0],forward)),up=norm(cross(forward,right)),roll=t.roll||0,cs=Math.cos(roll),sn=Math.sin(roll),dir=t.reverse?-1:1,origin=[x,ground+.055+Math.abs(sn)*w*.62,z];transform=p=>origin.map((val,i)=>val+right[i]*(p[0]*cs-p[1]*sn)*dir+up[i]*(p[0]*sn+p[1]*cs)+forward[i]*p[2]*dir);
+if(GFX?.LEVEL>=2){
+ let near=player||Math.abs(z-(camBasis?.cam?.[2]??z))<46;
+ normalTransform=n=>norm(right.map((_,i)=>right[i]*(n[0]*cs-n[1]*sn)*dir+up[i]*(n[0]*sn+n[1]*cs)+forward[i]*n[2]*dir));
+ try{drawCachedBot(v,t,near)}finally{normalTransform=null;transform=null}return;
+}
+if(t.kind==='riksha'||t.kind==='tuktuk'){let front=l*.5,back=-front;wheel(0,r,front-.22,r,.22,'#a5bac4');for(let side of [-1,1])wheel(side*w*.45,r,back+.44,r,.23,'#a5bac4');box(0,.27,-.23,w,.45,l*.70,c);box(0,.40,front-.33,w*.55,.60,.48,c);box(0,.64,-.42,w*.78,.24,.70,'#394957');for(let side of [-1,1]){box(side*w*.43,.70,-.83,.07,1.05,.08,'#9bafb4');beam([side*w*.32,.75,front-.43],[side*w*.42,h-.14,.38],.045,'#b7c8ce')}box(0,h-.16,-.25,w*.99,.16,l*.79,t.kind==='riksha'?'#e4be42':'#34445a');quad([-w*.3,.94,front-.51],[w*.3,.94,front-.51],[w*.39,h-.18,.38],[-w*.39,h-.18,.38],'#8db8c6');box(0,.80,front-.07,.25,.16,.045,'#fff2b6');for(let side of [-1,1])box(side*w*.31,.53,back+.04,.20,.12,.04,'#de4841');transform=null;return}
+let front=l*.5,back=-front,bodyY=r*.87,bodyH=shape==='sport'?.42:shape==='bus'?.53:.54,bodyTop=bodyY+bodyH,glass='#80a8b8',darkglass='#37596e';for(let side of [-1,1])for(let q of [-1,1])wheel(side*w*.48,r,q*l*.32,r,.31,shape==='sport'?'#c5c6ce':'#a5bac4');let detail=v.detail||'';if(['wedge','ev','muscle','drift'].includes(detail)){let rings=[[-l*.5,w*.81,bodyTop*.85],[-l*.30,w,bodyTop],[l*.30,w,bodyTop],[l*.50,w*.73,bodyTop*.78]];for(let i=0;i<3;i++){let a=rings[i],b=rings[i+1],pt=(q,s,t)=>[s*q[1]/2,t?q[2]:bodyY,q[0]];quad(pt(a,-1,1),pt(a,1,1),pt(b,1,1),pt(b,-1,1),c);for(let side of [-1,1])quad(pt(a,side,0),pt(b,side,0),pt(b,side,1),pt(a,side,1),c,.86)}for(let i of [0,3]){let q=rings[i];flatRect(0,bodyY,q[0],q[1],q[2]-bodyY,c)}}else box(0,bodyY,0,w,bodyH,l,c);box(0,bodyY+.02,back-.045,w*.94,.11,.08,'#a4a9a9');box(0,bodyY+.02,front+.045,w*.94,.11,.08,'#a4a9a9');
 if(shape==='bus'||shape==='van'||shape==='kei'||shape==='suv'){let roofW=w*.91,roofD=l*(shape==='bus'?.94:shape==='van'?.84:shape==='suv'?.72:.80),roofZ=shape==='suv'?-.05:0,top=h;box(0,bodyTop,roofZ,roofW,Math.max(.32,top-bodyTop),roofD,c);let yy=bodyTop+.12,wh=Math.max(.2,(top-yy)*.64),n=shape==='bus'?5:shape==='van'?3:2;for(let side of [-1,1])for(let j=0;j<n;j++){let zz=roofZ-roofD*.42+j*roofD*.84/Math.max(1,n-1),ww=roofD*.75/n,sx=side*(roofW/2+.011);quad([sx,yy,zz-ww/2],[sx,yy,zz+ww/2],[sx,yy+wh,zz+ww/2],[sx,yy+wh,zz-ww/2],glass)}for(let f of [-1,1]){let zz=roofZ+f*(roofD/2+.012);quad([-roofW*.39,yy,zz],[roofW*.39,yy,zz],[roofW*.39,yy+wh,zz],[-roofW*.39,yy+wh,zz],darkglass)}if(t.kind==='doubledeck'){for(let side of [-1,1])for(let j=0;j<5;j++){let sx=side*(roofW/2+.015),zz=roofZ-roofD*.42+j*roofD*.21,ww=roofD*.13;quad([sx,bodyTop+.23,zz-ww/2],[sx,bodyTop+.23,zz+ww/2],[sx,bodyTop+.87,zz+ww/2],[sx,bodyTop+.87,zz-ww/2],darkglass);quad([sx,top-.86,zz-ww/2],[sx,top-.86,zz+ww/2],[sx,top-.22,zz+ww/2],[sx,top-.22,zz-ww/2],glass)}box(0,bodyTop+1.05,roofZ,roofW+.03,.17,roofD,'#c52c39')}if(shape==='bus'){box(0,bodyTop-.11,0,w+.022,.10,l*.97,'#f4e3bf');box(0,h-.23,front-.04,w*.62,.15,.035,'#26343d')}if(shape==='suv'){box(0,h+.04,-.11,w*.72,.09,l*.45,'#2d3740');for(let s of [-1,1])box(s*w*.34,h+.05,-.11,.07,.07,l*.49,'#a8b0b3');box(0,bodyTop+.12,back-.14,.75,.70,.25,'#25323b')}}
 else if(shape==='pickup'){let carZ=l*.13,carD=l*.43,roofW=w*.84;box(0,bodyTop,carZ,roofW,h-bodyTop,carD,c);let zz=carZ-carD*.5-.012;quad([-roofW*.38,bodyTop+.16,zz],[roofW*.38,bodyTop+.16,zz],[roofW*.38,h-.11,zz],[-roofW*.38,h-.11,zz],darkglass);for(let side of [-1,1]){let xx=side*(roofW/2+.012);quad([xx,bodyTop+.15,carZ-carD*.38],[xx,bodyTop+.15,carZ+carD*.38],[xx,h-.12,carZ+carD*.38],[xx,h-.12,carZ-carD*.38],glass);box(side*w*.435,bodyTop,-l*.27,.14,.27,l*.43,c)}box(0,bodyTop,-l*.46,w,.29,.12,c);box(0,bodyTop+.015,-l*.27,w*.76,.03,l*.39,'#4e4b45')}
 else{let sport=shape==='sport',hatch=shape==='hatch',cab=detail==='cab',roofW=w*(cab?.86:.78),roofD=l*(cab?.65:detail==='wagon'?.67:hatch?.56:sport?.39:.44),roofZ=hatch?-l*.10:0,top=h;box(0,bodyTop,roofZ,roofW,Math.max(.20,top-bodyTop),roofD,c);for(let f of [-1,1]){let z0=roofZ+f*(roofD/2+.02);quad([-roofW*.43,bodyTop+.03,z0],[roofW*.43,bodyTop+.03,z0],[roofW*.38,top-.04,z0],[-roofW*.38,top-.04,z0],darkglass)}for(let side of [-1,1]){let sx=side*(roofW/2+.013);quad([sx,bodyTop+.05,roofZ-roofD*.42],[sx,bodyTop+.05,roofZ+roofD*.42],[sx,top-.055,roofZ+roofD*.34],[sx,top-.055,roofZ-roofD*.34],glass)}if(sport){box(0,bodyTop+.22,back+.20,w*.94,.09,.26,'#26323c');for(let s of [-1,1])box(s*w*.28,bodyTop,back+.20,.10,.23,.09,'#26323c');for(let s of [-1,1])box(s*.11,bodyTop+.011,front-l*.16,.10,.022,l*.26,'#e1e6e5')}if(shape==='taxi'){box(0,top+.035,roofZ,w*.45,.15,.33,'#f9df66');for(let side of [-1,1])for(let j=0;j<7;j++){let xx=side*(w/2+.012),zz=-l*.32+j*l*.09;quad([xx,bodyY+.28,zz],[xx,bodyY+.28,zz+l*.09],[xx,bodyY+.38,zz+l*.09],[xx,bodyY+.38,zz],j%2?'#f4e8cf':'#2f3441')}}}

@@ -183,7 +183,7 @@ vec3 linearize(vec3 c){return pow(max(c,vec3(0.)),vec3(2.2));}
 float same(vec3 a,vec3 b){return step(length(a-b),.018);}
 float material(vec3 N){if(uMaterial>=0.)return uMaterial;
  // Explicit per-face surface IDs prevent blue paint becoming glass, or silver paint becoming chrome.
- if(uKind>1.5&&vNightTag<-.5){float c=-vNightTag;if(c<1.5)return 3.;if(c<2.5)return 4.;if(c<3.5)return 5.;if(c<5.5)return 6.;return 3.;}
+ if(uKind>.5&&vNightTag<-.5){float c=-vNightTag;if(c<1.5)return 3.;if(c<2.5)return 4.;if(c<3.5)return 5.;if(c<5.5)return 6.;return 3.;}
  float r=vColor.r,g=vColor.g,b=vColor.b;
  if(uKind<.5){if(max(same(vColor,uRoadA),same(vColor,uRoadB))>.5)return 0.;if(max(same(vColor,uLine),max(same(vColor,uCurbA),same(vColor,uCurbB)))>.5)return 3.;if(same(vColor,uEdge)>.5)return 1.;if(max(same(vColor,uGroundA),same(vColor,uGroundB))>.5)return 7.;if(b>r*1.14&&g>r*1.08&&b<.76)return 4.;if(abs(N.y)<.65&&r>g*.95&&g>b*.85&&r>.36)return 2.;if(g>r*1.12&&g>b*1.06)return 7.;return 1.;}
  if(max(r,max(g,b))<.24)return 6.;if(b>r*1.19&&g>r*1.12&&b<.82)return 4.;if(abs(r-g)<.08&&abs(g-b)<.10&&r>.42)return 5.;return 3.;
@@ -502,7 +502,8 @@ void main(){
  float tag=vNightTag;
  if(uNightPart>.5){if(uNightPart<1.5){float k=hash(floor(vNightCenter.xz*3.1)+floor(vNightCenter.y*2.5));tag=k<.48?(k<.052?2.:1.):0.;}else tag=uNightPart<2.5?3.:7.;}
  vec3 carN=vec3(0.,1.,0.),carV=normalize(uCam-vWorld),carF0=vec3(.04);float carRough=.55,carMetal=0.;
- if(uKind>1.5){
+ bool vehicle=uKind>1.5||(uKind>.5&&dot(vSmoothNormal,vSmoothNormal)>.15);
+ if(vehicle){
   c+=base*.19;
  #ifdef CAR_NORMALS
   carN=dot(vSmoothNormal,vSmoothNormal)>.15?normalize(vSmoothNormal):normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(dot(carN,carV)<0.)carN=-carN;
@@ -510,7 +511,8 @@ void main(){
   if(mat<.5){float b=col.b,r=col.r,g=col.g;mat=max(max(r,g),b)<.21?4.:b>r*1.22&&g>r*1.12&&b<.8?2.:1.;}
   vec3 q=vWorld-uCar;vec3 local=vec3(dot(q,uCarRight),q.y,dot(q,uCarForward));
   // Stable microstructure, attenuated below pixel size. No shimmer on distant/faint parts.
-  float px=max(length(dFdx(local)),length(dFdy(local))),micro=1.-smoothstep(.013,.055,px);
+  if(uKind<1.5)local=vec3(vWorld.x,h,vWorld.z);
+  float px=max(length(dFdx(local)),length(dFdy(local))),micro=(1.-smoothstep(.013,.055,px))*step(1.5,uKind);
   float fleck=hash(floor(local.xz*151.+local.y*93.)),dust=hash(floor(local.xz*31.+local.y*39.));
   float grime=(1.-smoothstep(.18,.73,local.y))*(.12+.11*dust);
   if(mat<1.5){carRough=.22+micro*.07*fleck+grime*.22;carF0=vec3(.047);base*=1.-grime*.88+micro*(fleck-.5)*.045;}
@@ -523,6 +525,7 @@ void main(){
   vec3 R=reflect(-carV,carN);
   float horizon=1.-smoothstep(.02+.14*carRough,.42+.23*carRough,abs(R.y-.01));
   float city=smoothstep(.46-carRough*.28,.69+carRough*.18,.5+.5*cos(24.*atan(R.z,R.x)+vWorld.z*.18));
+  if(uKind<1.5)city=mix(city,.45,mat>1.5&&mat<2.5?.80:.45);
   float sky=smoothstep(-.16,.45,R.y);
   vec3 env=mix(vec3(.016,.022,.035),vec3(.11,.20,.34),sky);
   env+=horizon*(vec3(.47,.27,.12)*city+vec3(.06,.09,.13));
@@ -544,7 +547,7 @@ void main(){
  float cone=1.;if(l.w>4.5&&l.w<5.5)cone=smoothstep(.70,.96,dot(-d*inversesqrt(max(ds,.01)),di.xyz));
  vec3 contribution=base*.24+vec3(.024)*wet;
  #ifdef CAR_NORMALS
- if(uKind>1.5){vec3 L=d*inversesqrt(max(ds,.001)),H=normalize(L+carV);float nl=max(dot(carN,L),0.),nh=max(dot(carN,H),0.);float shine=pow(nh,mix(65.,3.,carRough));contribution=(base*(1.-carMetal)*.24+carF0*shine*(1.-carRough)*.75)*nl;}
+ if(vehicle){vec3 L=d*inversesqrt(max(ds,.001)),H=normalize(L+carV);float nl=max(dot(carN,L),0.),nh=max(dot(carN,H),0.);float shine=pow(nh,mix(65.,3.,carRough));contribution=(base*(1.-carMetal)*.24+carF0*shine*(1.-carRough)*.75)*nl;}
  #endif
  c+=contribution*tintLight(l.w)*power*di.w*fade*cone/(1.+ds);
  if(asphalt>.001){float cy=max(.4,uCam.y-ground),ly=max(.28,l.y-ground);vec2 imagePoint=mix(uCam.xz,l.xz,cy/(cy+ly));vec2 rel=vWorld.xz-imagePoint;
