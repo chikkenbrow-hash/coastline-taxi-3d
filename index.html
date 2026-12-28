@@ -49,7 +49,7 @@ html,body,#game{touch-action:manipulation}#gl,#sky,#controls,#joystick{touch-act
 @media(max-height:440px){#meteorHud{top:76px;width:100px}}@media(max-width:600px) and (min-height:441px){#meteorHud{top:max(185px,calc(env(safe-area-inset-top) + 175px));width:100px}}
 #meteorHud{width:128px;max-width:29vw}#meteorTime{font-size:10px;line-height:1.35;margin-top:3px}#eventTitle{overflow-wrap:anywhere;font-size:10px}@media(max-height:440px){#meteorHud{width:112px;max-width:18vw}}
 #menuScene{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}#overlay[aria-busy=true] button{cursor:wait}#overlay[aria-busy=true] #start{animation:loadingPulse 1s ease-in-out infinite alternate}@keyframes loadingPulse{to{opacity:.74}}@media(prefers-reduced-motion:reduce){#overlay[aria-busy=true] #start{animation:none}}
-</style></head><body><main id="game" tabindex="0"><canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="softgl" style="display:none"></canvas><svg id="menuScene" aria-hidden="true" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="msSky" x2="0" y2="1"><stop stop-color="#418dce"/><stop offset="1" stop-color="#ffd8a1"/></linearGradient><linearGradient id="msSea" x2="0" y2="1"><stop stop-color="#65b7d4"/><stop offset="1" stop-color="#267b93"/></linearGradient><linearGradient id="msRoad" x2="0" y2="1"><stop stop-color="#646c73"/><stop offset="1" stop-color="#343e48"/></linearGradient></defs><path fill="url(#msSky)" d="M0 0H960V600H0Z"/><circle cx="760" cy="125" r="52" fill="#ffe5ab"/><path fill="#92b9b6" d="M0 265L155 127 280 202 380 155 510 262 630 197 770 242 960 146V600H0Z"/><path fill="url(#msSea)" d="M0 272H960V600H0Z"/><path fill="#6ba68c" d="M0 292L265 265 480 297 740 260 960 311V600H0Z"/><path fill="#d2c3ad" d="M0 600L442 282H520L960 600Z"/><path fill="url(#msRoad)" d="M92 600L457 282H507L863 600Z"/><path stroke="#f8cb5a" stroke-width="4" stroke-dasharray="25 22" fill="none" d="M480 290V600"/><g fill="#e1ae83" stroke="#ad8676" stroke-width="2"><path d="M135 350V242H230V350Z"/><path d="M113 247L185 202 247 247Z" fill="#b46d59"/><path d="M684 358V219H794V358Z" fill="#e7c89b"/><path d="M663 223L741 173 816 223Z" fill="#b46d59"/><path d="M805 329V254H901V329Z" fill="#b0ced6"/></g><g fill="#3b6575"><path d="M151 264h20v24h-20zM191 264h20v24h-20zM151 307h20v24h-20zM191 307h20v43h-20zM702 249h23v28h-23zM752 249h23v28h-23zM702 297h23v28h-23zM752 297h23v61h-23zM820 271h21v25h-21zM862 271h21v25h-21z"/></g><g transform="translate(480 490)"><ellipse rx="87" ry="15" cy="49" fill="#182639" opacity=".55"/><rect x="-76" y="12" width="23" height="39" rx="8" fill="#212b33"/><rect x="53" y="12" width="23" height="39" rx="8" fill="#212b33"/><path d="M-65 -3L-40 -41H40L65 -3Z" fill="#f3b92e"/><path d="M-35 -34H35L50 -8H-50Z" fill="#355469"/><rect x="-80" y="-3" width="160" height="43" rx="11" fill="#ffc638"/><rect x="-75" y="15" width="150" height="6" fill="#283650"/><rect x="-71" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="46" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="-22" y="26" width="44" height="10" rx="2" fill="#f8eaca"/><rect x="-18" y="-47" width="36" height="11" rx="3" fill="#ffda50"/></g></svg><div id="hud"><div class="tile"><div class="label">TIJD</div><div class="value" id="time" style="color:#ffdc54">70</div></div><div class="tile"><div class="label">COINS</div><div class="value" id="cash" style="color:#ffdc54">200</div></div><div class="tile"><div class="label">RITTEN</div><div class="value" id="rides">0</div></div></div><div id="tools"><button id="garageBtn" aria-label="Garage en shop" title="Garage en shop">🔧</button><button class="tool" id="pause" aria-label="Pauze">Ⅱ</button><button class="tool" id="full" aria-label="Volledig scherm">⛶</button></div><div id="notice"></div><div id="mission">🟢 Passagier ophalen · 90 m</div><div id="toast"></div><aside id="ejectPanel" aria-label="Springstoel uitdaging"><div class="eject-heading">⚠ SLECHTE PASSAGIER</div><div class="eject-instruction">Druk wanneer de wijzer in het groene vak staat.</div><div class="eject-track" role="img" aria-label="Timingmeter"><div class="eject-zone"></div><div class="eject-needle" id="ejectNeedle"></div></div><button id="ejectBtn" aria-label="Activeer springstoel">⚡ EJECT!</button><div id="ejectResult" role="status">Timing is belangrijk!</div></aside><div id="levelbox"><div class="levelrow"><span id="lvlName">LEVEL 1</span><span id="worldName">SUNSET BAY</span></div><div id="xpbar"><div id="xpfill"></div></div><div id="xptext">0 / 100 XP</div><div id="duelHud"><span id="duelStatus">TAXI DUEL</span><div class="duel-r"><span>JIJ</span><div class="duelTrack"><i id="duelPlayerFill"></i></div><span id="duelPlayerPct">0%</span></div><div class="duel-r"><span>BOT</span><div class="duelTrack"><i id="duelBotFill"></i></div><span id="duelBotPct">0%</span></div></div></div><div id="challengeHud"><span class="challenge-label">BONUSMISSIE</span><span id="challengeProgress"></span><div id="challengeName"></div><div id="challengeTrack"><i id="challengeFill"></i></div></div><aside id="meteorHud"><b id="eventTitle">☄️ METEOR RUSH</b><div id="meteorCount">0/5 kristallen</div><div id="meteorTime"></div><div id="meteorTrack"><i id="meteorFill"></i></div></aside><div id="eventBanner" role="status"></div><div id="levelFlash"></div><aside id="drillPanel"><b>🔥 HIGHWAY DRILLER</b><div id="drillStatus"></div><button id="drillBtn"></button></aside><aside id="morphPanel" aria-label="Volt Morph krachten"><div id="morphLabel">VOLT MORPH X</div><div class="morph-actions"><button id="scanBtn">📡 SCAN</button><button id="morphBtn">🤖 ROBOT</button><button id="pulseBtn">⚡ PULSE</button></div></aside><div id="speedometer"><div id="speed">0</div><div class="label">KM/U</div><div class="nitro-label">NITRO <span id="nitroPct">100%</span></div><div class="boostbar"><div id="boostfill"></div></div></div><div id="controls"><div id="joystick"><div id="stick">‹ ›</div></div><div class="actions"><button class="action jump" data-key="jump">↑<small>JUMP</small></button><button class="action turbo" data-key="turbo">ϟ<small>TURBO</small></button><button class="action brake" data-key="brake">■<small>REM</small></button><button class="action gas" data-key="gas">▲<small>GAS</small></button></div></div><div class="overlay" id="overlay"><div class="edition">TRUE 3D · DELUXE</div><div class="title">COASTLINE<span>TAXI</span></div><div id="intro">Race door de wereld! Haal passagiers op, pak coins, spring door stuntringen en voltooi bonusmissies.</div><button id="start">▶ START GAME</button><button id="duelStart">🏁 TAXI DUEL</button><button id="menuGarage">🔧 GARAGE & SHOP</button><label id="graphicsLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">BEELDKWALITEIT <select id="graphicsChoice" aria-label="Beeldkwaliteit" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="0">0 · Origineel</option><option value="1">1 · Stad</option><option value="2">2 · Materialen</option><option value="3">3 · Avond</option><option value="4">4 · Schaduwen</option><option value="5">5 · Nat wegdek</option><option value="6">6 · Nacht</option><option value="7">7 · Mist</option><option value="8">8 · Regen</option><option value="9">9 · Filmisch</option></select></label><label id="performanceLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">PRESTATIES <select id="performanceChoice" aria-label="Prestaties" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="smooth">Vloeiend (aanbevolen)</option><option value="full">Ultra (snelle pc)</option></select></label><div id="graphicsStatus" style="font-size:11px;color:#bfd6ea;display:none"></div><div class="hint">Joystick + gas, rem, turbo en jump</div></div><section id="garage" aria-label="Garage en shop"><div class="garage-head"><div><div class="garage-sub">COASTLINE CUSTOMS</div><div class="garage-title">Mijn garage</div></div><div class="wallet">🟡 <span id="wallet">200</span></div><button id="garageClose" aria-label="Sluiten">×</button></div><nav class="garage-tabs"><button class="gtab active" data-tab="cars">AUTO'S</button><button class="gtab" data-tab="style">CUSTOMIZE</button><button class="gtab" data-tab="upgrades">UPGRADES</button><button class="gtab" data-tab="worlds">WERELDEN</button></nav><div class="garage-content" id="garageContent"></div><div id="garageStatus" role="status"></div><div class="garage-foot">Verdien coins met ritten en sprongen. Geen echt geld nodig.</div></section></main><script src="./graphics-upgrade.js?v=13"></script><script>
+</style></head><body><main id="game" tabindex="0"><canvas id="sky"></canvas><canvas id="gl"></canvas><canvas id="softgl" style="display:none"></canvas><svg id="menuScene" aria-hidden="true" viewBox="0 0 960 600" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="msSky" x2="0" y2="1"><stop stop-color="#418dce"/><stop offset="1" stop-color="#ffd8a1"/></linearGradient><linearGradient id="msSea" x2="0" y2="1"><stop stop-color="#65b7d4"/><stop offset="1" stop-color="#267b93"/></linearGradient><linearGradient id="msRoad" x2="0" y2="1"><stop stop-color="#646c73"/><stop offset="1" stop-color="#343e48"/></linearGradient></defs><path fill="url(#msSky)" d="M0 0H960V600H0Z"/><circle cx="760" cy="125" r="52" fill="#ffe5ab"/><path fill="#92b9b6" d="M0 265L155 127 280 202 380 155 510 262 630 197 770 242 960 146V600H0Z"/><path fill="url(#msSea)" d="M0 272H960V600H0Z"/><path fill="#6ba68c" d="M0 292L265 265 480 297 740 260 960 311V600H0Z"/><path fill="#d2c3ad" d="M0 600L442 282H520L960 600Z"/><path fill="url(#msRoad)" d="M92 600L457 282H507L863 600Z"/><path stroke="#f8cb5a" stroke-width="4" stroke-dasharray="25 22" fill="none" d="M480 290V600"/><g fill="#e1ae83" stroke="#ad8676" stroke-width="2"><path d="M135 350V242H230V350Z"/><path d="M113 247L185 202 247 247Z" fill="#b46d59"/><path d="M684 358V219H794V358Z" fill="#e7c89b"/><path d="M663 223L741 173 816 223Z" fill="#b46d59"/><path d="M805 329V254H901V329Z" fill="#b0ced6"/></g><g fill="#3b6575"><path d="M151 264h20v24h-20zM191 264h20v24h-20zM151 307h20v24h-20zM191 307h20v43h-20zM702 249h23v28h-23zM752 249h23v28h-23zM702 297h23v28h-23zM752 297h23v61h-23zM820 271h21v25h-21zM862 271h21v25h-21z"/></g><g transform="translate(480 490)"><ellipse rx="87" ry="15" cy="49" fill="#182639" opacity=".55"/><rect x="-76" y="12" width="23" height="39" rx="8" fill="#212b33"/><rect x="53" y="12" width="23" height="39" rx="8" fill="#212b33"/><path d="M-65 -3L-40 -41H40L65 -3Z" fill="#f3b92e"/><path d="M-35 -34H35L50 -8H-50Z" fill="#355469"/><rect x="-80" y="-3" width="160" height="43" rx="11" fill="#ffc638"/><rect x="-75" y="15" width="150" height="6" fill="#283650"/><rect x="-71" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="46" y="6" width="25" height="13" rx="4" fill="#f16056"/><rect x="-22" y="26" width="44" height="10" rx="2" fill="#f8eaca"/><rect x="-18" y="-47" width="36" height="11" rx="3" fill="#ffda50"/></g></svg><div id="hud"><div class="tile"><div class="label">TIJD</div><div class="value" id="time" style="color:#ffdc54">70</div></div><div class="tile"><div class="label">COINS</div><div class="value" id="cash" style="color:#ffdc54">200</div></div><div class="tile"><div class="label">RITTEN</div><div class="value" id="rides">0</div></div></div><div id="tools"><button id="garageBtn" aria-label="Garage en shop" title="Garage en shop">🔧</button><button class="tool" id="pause" aria-label="Pauze">Ⅱ</button><button class="tool" id="full" aria-label="Volledig scherm">⛶</button></div><div id="notice"></div><div id="mission">🟢 Passagier ophalen · 90 m</div><div id="toast"></div><aside id="ejectPanel" aria-label="Springstoel uitdaging"><div class="eject-heading">⚠ SLECHTE PASSAGIER</div><div class="eject-instruction">Druk wanneer de wijzer in het groene vak staat.</div><div class="eject-track" role="img" aria-label="Timingmeter"><div class="eject-zone"></div><div class="eject-needle" id="ejectNeedle"></div></div><button id="ejectBtn" aria-label="Activeer springstoel">⚡ EJECT!</button><div id="ejectResult" role="status">Timing is belangrijk!</div></aside><div id="levelbox"><div class="levelrow"><span id="lvlName">LEVEL 1</span><span id="worldName">SUNSET BAY</span></div><div id="xpbar"><div id="xpfill"></div></div><div id="xptext">0 / 100 XP</div><div id="duelHud"><span id="duelStatus">TAXI DUEL</span><div class="duel-r"><span>JIJ</span><div class="duelTrack"><i id="duelPlayerFill"></i></div><span id="duelPlayerPct">0%</span></div><div class="duel-r"><span>BOT</span><div class="duelTrack"><i id="duelBotFill"></i></div><span id="duelBotPct">0%</span></div></div></div><div id="challengeHud"><span class="challenge-label">BONUSMISSIE</span><span id="challengeProgress"></span><div id="challengeName"></div><div id="challengeTrack"><i id="challengeFill"></i></div></div><aside id="meteorHud"><b id="eventTitle">☄️ METEOR RUSH</b><div id="meteorCount">0/5 kristallen</div><div id="meteorTime"></div><div id="meteorTrack"><i id="meteorFill"></i></div></aside><div id="eventBanner" role="status"></div><div id="levelFlash"></div><aside id="drillPanel"><b>🔥 HIGHWAY DRILLER</b><div id="drillStatus"></div><button id="drillBtn"></button></aside><aside id="morphPanel" aria-label="Volt Morph krachten"><div id="morphLabel">VOLT MORPH X</div><div class="morph-actions"><button id="scanBtn">📡 SCAN</button><button id="morphBtn">🤖 ROBOT</button><button id="pulseBtn">⚡ PULSE</button></div></aside><div id="speedometer"><div id="speed">0</div><div class="label">KM/U</div><div class="nitro-label">NITRO <span id="nitroPct">100%</span></div><div class="boostbar"><div id="boostfill"></div></div></div><div id="controls"><div id="joystick"><div id="stick">‹ ›</div></div><div class="actions"><button class="action jump" data-key="jump">↑<small>JUMP</small></button><button class="action turbo" data-key="turbo">ϟ<small>TURBO</small></button><button class="action brake" data-key="brake">■<small>REM</small></button><button class="action gas" data-key="gas">▲<small>GAS</small></button></div></div><div class="overlay" id="overlay"><div class="edition">TRUE 3D · DELUXE</div><div class="title">COASTLINE<span>TAXI</span></div><div id="intro">Race door de wereld! Haal passagiers op, pak coins, spring door stuntringen en voltooi bonusmissies.</div><button id="start">▶ START GAME</button><button id="duelStart">🏁 TAXI DUEL</button><button id="menuGarage">🔧 GARAGE & SHOP</button><label id="graphicsLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">BEELDKWALITEIT <select id="graphicsChoice" aria-label="Beeldkwaliteit" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="0">0 · Origineel</option><option value="1">1 · Stad</option><option value="2">2 · Materialen</option><option value="3">3 · Avond</option><option value="4">4 · Schaduwen</option><option value="5">5 · Nat wegdek</option><option value="6">6 · Nacht</option><option value="7">7 · Mist</option><option value="8">8 · Regen</option><option value="9">9 · Filmisch</option></select></label><label id="performanceLabel" style="display:flex;align-items:center;gap:8px;font-size:12px;color:#eff8ff;margin:3px 0">PRESTATIES <select id="performanceChoice" aria-label="Prestaties" style="background:#183044;color:white;border:1px solid #6c8499;border-radius:6px;padding:5px;font:inherit"><option value="smooth">Vloeiend (aanbevolen)</option><option value="full">Ultra (snelle pc)</option></select></label><div id="graphicsStatus" style="font-size:11px;color:#bfd6ea;display:none"></div><div class="hint">Joystick + gas, rem, turbo en jump</div></div><section id="garage" aria-label="Garage en shop"><div class="garage-head"><div><div class="garage-sub">COASTLINE CUSTOMS</div><div class="garage-title">Mijn garage</div></div><div class="wallet">🟡 <span id="wallet">200</span></div><button id="garageClose" aria-label="Sluiten">×</button></div><nav class="garage-tabs"><button class="gtab active" data-tab="cars">AUTO'S</button><button class="gtab" data-tab="style">CUSTOMIZE</button><button class="gtab" data-tab="upgrades">UPGRADES</button><button class="gtab" data-tab="worlds">WERELDEN</button></nav><div class="garage-content" id="garageContent"></div><div id="garageStatus" role="status"></div><div class="garage-foot">Verdien coins met ritten en sprongen. Geen echt geld nodig.</div></section></main><script src="./graphics-upgrade.js?v=14"></script><script>
 (()=>{'use strict';const $=id=>document.getElementById(id),root=$('game'),cv=$('gl'),sky=$('sky'),fc=$('softgl');let sc=null,softctx=null,gl=null,engineReady=false,engineStarting=false;
 // Graphics stages are optional; the original renderer and game logic remain intact.
 let gfx=null,enhancedLast=false,softCombined=null,softCombinedKey=null,mobileScale=1.0,slowFrames=0,verySlowFrames=0;const GFX=window.TaxiGraphics;
@@ -203,19 +203,21 @@ function drillArmor(w,top,front,back,roof){for(let q of [-1,1]){box(q*w*.51,top-
 /* Original, deterministic low-poly coachwork. Only the player's render mesh changes;
  * all driving dimensions, collision tests, customization and legacy levels stay intact. */
 function roadWheel(x,y,z,r,width,rimColor,angle,turn){
- const n=28,cs=Math.cos(turn),sn=Math.sin(turn);
+ const n=24,cs=Math.cos(turn),sn=Math.sin(turn);
  const pt=(a,k,side)=>{const u=side*width*.5,v=Math.sin(a)*r*k;return[x+u*cs+v*sn,y+Math.cos(a)*r*k,z+v*cs-u*sn]};
+ const vp=(a,k,side,radial=1,axial=0)=>({p:pt(a,k,side),n:norm([axial*cs+Math.sin(a)*radial*sn,Math.cos(a)*radial,Math.sin(a)*radial*cs-axial*sn])});
+ 
  for(let i=0;i<n;i++){let a=angle+i*Math.PI*2/n,b=angle+(i+1)*Math.PI*2/n;
-  quad(pt(a,1,-.72),pt(a,1,.72),pt(b,1,.72),pt(b,1,-.72),'#20242a',.91+.1*Math.cos(a));
+  coachQuad(vp(a,1,-.72,1,-.24),vp(a,1,.72,1,.24),vp(b,1,.72,1,.24),vp(b,1,-.72,1,-.24),'#20242a',-4);
   // Two offset rows of raised tread blocks. Real bevels catch just enough light.
-  for(let t of [-1,1]){
+  if(i%2===0)for(let t of [-1,1]){
    let a0=a+(b-a)*.16,a1=b-(b-a)*.17,side=t*.72,inner=t*.08;
    matQuad(pt(a0,1.008,side),pt(a0+(b-a)*.13,1.008,inner),pt(a1,1.008,inner),pt(a1-(b-a)*.13,1.008,side),'#33383b',.92,-4);
    matQuad(pt(a0,1,side),pt(a0,1.008,side),pt(a1-(b-a)*.13,1.008,side),pt(a1-(b-a)*.13,1,side),'#161b20',.9,-4);
   }
   for(let s of [-1,1]){
-   quad(pt(a,1,s*.72),pt(b,1,s*.72),pt(b,.91,s),pt(a,.91,s),'#25292e',.86+.15*Math.cos(a));
-   quad(pt(a,.91,s),pt(b,.91,s),pt(b,.66,s),pt(a,.66,s),'#1c2026',.82+.14*Math.cos(a));
+   coachQuad(vp(a,1,s*.72,1,s*.24),vp(b,1,s*.72,1,s*.24),vp(b,.91,s,.30,s),vp(a,.91,s,.30,s),'#25292e',-4);
+   coachQuad(vp(a,.91,s,.30,s),vp(b,.91,s,.30,s),vp(b,.66,s,.03,s),vp(a,.66,s,.03,s),'#1c2026',-4);
    quad(pt(a,.66,s),pt(b,.66,s),pt(b,.59,s*.94),pt(a,.59,s*.94),rimColor,.79+.21*Math.cos(a));
    matTri(pt(a,.59,s*.78),pt(b,.59,s*.78),pt(0,0,s*.78),'#727b82',.77,-3);
    if(i%4===0)matQuad(pt(a,.47,s*.81),pt(a+.09,.47,s*.81),pt(a+.09,.35,s*.81),pt(a,.35,s*.81),'#24282d',1,-4);
@@ -233,38 +235,110 @@ function beveledPanel(x,y,z,w,h,d,c,bevel=.035,mat=-1){
  const a=ring(y,b),m=ring(y+b,0),n=ring(y+h-b,0),t=ring(y+h,b);
  for(let i=0;i<8;i++){let j=(i+1)%8;matQuad(a[i],a[j],m[j],m[i],c,.76,mat);matQuad(m[i],m[j],n[j],n[i],c,.94,mat);matQuad(n[i],n[j],t[j],t[i],c,1.03,mat);matTri([x,y+h,z],t[i],t[j],c,1.04,mat)}
 }
+/* Smooth coachwork normals share the material channel. The packed integer is decoded
+ * per vertex before interpolation, so no additional buffer, render pass or draw call. */
+let normalTransform=null;
+const COACH_PACK=65536,coachMeshes=new Map();
+function coachEncode(tag,n){let d=Math.abs(n[0])+Math.abs(n[1])+Math.abs(n[2])||1,x=n[0]/d,y=n[1]/d;if(n[2]<0){let a=x;x=(1-Math.abs(y))*(a<0?-1:1);y=(1-Math.abs(a))*(y<0?-1:1)}return (tag+9)*COACH_PACK+Math.round((x*.5+.5)*255)*256+Math.round((y*.5+.5)*255)}
+function coachDecode(raw){let word=Math.floor(raw/COACH_PACK),bits=raw-word*COACH_PACK,x=Math.floor(bits/256)/255*2-1,y=(bits%256)/255*2-1,z=1-Math.abs(x)-Math.abs(y);if(z<0){let a=x;x=(1-Math.abs(y))*(a<0?-1:1);y=(1-Math.abs(a))*(y<0?-1:1)}return [word-9,norm([x,y,z])]}
+function coachTri(a,b,d,c,mat,k=1){
+ const tag=mat>0?mat:mat||triangleNightTag(c,[a.p,b.p,d.p]);const gpu=!!nightTags;
+ let tint=k;
+ if(!gpu){const n=norm([a.n[0]+b.n[0]+d.n[0],a.n[1]+b.n[1]+d.n[1],a.n[2]+b.n[2]+d.n[2]]);tint*=.70+.30*Math.max(0,n[1])+.11*Math.max(0,-n[2]);}
+ let col=color(c,tint);
+ for(let v of [a,b,d]){
+  let p=transform?transform(v.p):v.p;verts.push(...p,...col);
+  if(gpu){const n=normalTransform?normalTransform(v.n):v.n;nightTags.push(coachEncode(tag,n));}
+ }
+}
+function coachQuad(a,b,c,d,hex,mat,k=1){coachTri(a,b,c,hex,mat,k);coachTri(a,c,d,hex,mat,k)}
+// Shape-preserving cubic interpolation: avoids flat stations and overshoot near narrow ends.
+function coachSpline(keys,t,col){let i=0;while(i<keys.length-2&&t>keys[i+1][0])i++;let a=keys[i],b=keys[i+1],h=b[0]-a[0],u=clamp((t-a[0])/h,0,1);
+ const slope=j=>{if(j===0)return (keys[1][col]-keys[0][col])/(keys[1][0]-keys[0][0]);if(j===keys.length-1)return (keys[j][col]-keys[j-1][col])/(keys[j][0]-keys[j-1][0]);let l=(keys[j][col]-keys[j-1][col])/(keys[j][0]-keys[j-1][0]),r=(keys[j+1][col]-keys[j][col])/(keys[j+1][0]-keys[j][0]);return l*r<=0?0:2*l*r/(l+r)};
+ let m0=slope(i)*h,m1=slope(i+1)*h,u2=u*u,u3=u2*u;return (2*u3-3*u2+1)*a[col]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[col]+(u3-u2)*m1;
+}
+function coachGrid(us,zs,at){let grid=zs.map(z=>us.map(u=>({p:at(z,u),n:[0,1,0]})));
+ for(let j=0;j<zs.length;j++)for(let i=0;i<us.length;i++){let du=sub(grid[j][Math.min(i+1,us.length-1)].p,grid[j][Math.max(i-1,0)].p),dz=sub(grid[Math.min(j+1,zs.length-1)][i].p,grid[Math.max(j-1,0)][i].p);let n=norm(cross(dz,du));grid[j][i].n=Math.hypot(...n)<.1?[0,1,0]:n}
+ return grid;
+}
+function coachCached(key,fn){if(!coachMeshes.has(key)){if(coachMeshes.size>=90)coachMeshes.clear();coachMeshes.set(key,fn())}return coachMeshes.get(key)}
+function coachHull(w,p,type,half=2.025,lowDetail=false){
+ const key=['hull',w,half,type,lowDetail,...p].join(':');
+ return coachCached(key,()=>{
+ const [A,B,C,D,bottom,top,r,axle]=p,truck=['pickup','jeep','suv','sixwheel','microbus','limo'].includes(type),sport=['wedge','hyper','drift','coupe','ev','formula','hover'].includes(type),axles=type==='hover'?[]:type==='sixwheel'?[-1.28,-.35,1.28]:[-axle,axle],rear=-half,front=half;
+ const zscale=half/2.025,curve=(truck?.105:.245)*zscale;
+ const k=[[-2.025,A*.92,top*.77],[-1.92,A,top*.86],[-1.66,B,top*.965],[-1.32,B*1.015,top],[-.65,(B+C)*.496,top*.995],[.65,C,top*.985],[1.3,C*1.002,top],[1.65,mix(C,D,.42),top*(sport?.85:.91)],[1.9,D,top*(sport?.68:.82)],[2.025,D*.92,top*(sport?.62:.75)]];
+ function section(z){let zz=z/zscale;return [coachSpline(k,zz,1)*w*.5,coachSpline(k,zz,2)]}
+ function arch(z,h){let y=bottom;for(let a of axles){let d=Math.abs(z-a*zscale),rr=(r+.051)*zscale;if(d<rr)y=Math.max(y,r+.025+Math.sqrt(Math.max(0,(r+.051)**2-(d/zscale)**2)))}return Math.min(h-.088,y)}
+ function endZ(z,xratio){let q=clamp((Math.abs(z)/half-.70)/.30,0,1);q=q*q*(3-2*q);return z-Math.sign(z)*curve*q*xratio*xratio}
+ const at=(z,u)=>{let [hw,h]=section(z),t=Math.abs(u),xr=Math.sin(t*1.72),x=Math.sign(u)*hw*xr,lo=arch(z,h),crown=(truck?.032:.060),y=h+crown-(.064+.036*(sport?1:0))*xr*xr-(Math.max(.03,h+crown-.08-lo))*Math.pow(t,5.6);if(t>.97)y=mix(y,lo,(t-.97)/.03);return[x,y,endZ(z,xr)]};
+ const zs=[...k.map(q=>q[0]*zscale),...axles.flatMap(a=>[-1,-.90,-.73,-.45,0,.45,.73,.90,1].map(t=>(a+t*(r+.051))*zscale)),...Array.from({length:lowDetail?7:13},(_,i)=>mix(rear,front,i/(lowDetail?6:12)))].filter(v=>v>=rear-1e-6&&v<=front+1e-6).sort((a,b)=>a-b).filter((v,i,a)=>i===0||v-a[i-1]>.024);
+ zs[0]=rear;zs[zs.length-1]=front;const n=lowDetail?8:16,us=Array.from({length:n+1},(_,i)=>i/n*2-1),grid=coachGrid(us,zs,at);
+ // Rounded front and rear surfaces follow the swept body edge, not a flat end rectangle.
+ const caps=[0,grid.length-1].map(j=>{let side=j===0?-1:1,z=zs[j],row=grid[j],hw=section(z)[0],h=section(z)[1];
+ let lower=row.map((v,i)=>{let x=v.p[0]*.91,t=Math.abs(x/hw);return{p:[x,bottom+.01+Math.abs(x/hw)*.044,endZ(z,t)-side*.014],n:norm([x/hw*.34,-.16,side*.95])}});
+ let upper=row.map(v=>({p:v.p,n:norm([v.n[0]*.65,v.n[1]*.70,side*.85])}));
+ return {upper,lower};
+ });
+ return {section,arch,at,endZ,zs,us,grid,caps,rear,front};
+ });
+}
+function drawCoachHull(h,c){let {grid,us,caps}=h;for(let j=0;j<grid.length-1;j++)for(let i=0;i<us.length-1;i++){let a=grid[j][i],b=grid[j][i+1],d=grid[j+1][i+1],e=grid[j+1][i];coachQuad(a,b,d,e,c,-1,1)}
+ for(let cap of caps)for(let i=0;i<cap.upper.length-1;i++)coachQuad(cap.upper[i],cap.upper[i+1],cap.lower[i+1],cap.lower[i],c,-1,.98)
+ // Underbody, only visible on jumps. Leave the openings for the tires on the outside.
+ for(let j=0;j<grid.length-1;j++){let a=grid[j][0].p,b=grid[j].at(-1).p,c0=grid[j+1].at(-1).p,d=grid[j+1][0].p;matQuad(a,b,c0,d,'#242a30',.86,-5)}
+}
+function drawCoachCabin(w,base,roof,len,cz,type,c,lowDetail=false){
+ const key=['cab',w,base,roof,len,cz,type,lowDetail].join(':');
+ const v=coachCached(key,()=>{
+  const tall=['pickup','jeep','suv','sixwheel','microbus','limo','van','bus','kei','hatch'].includes(type),bus=['microbus','limo','bus','van','kei'].includes(type),bw=w*(bus?.453:tall?.415:.415);
+  const keys=tall?[[0,0],[.055,.61],[.14,.91],[.27,1],[.60,1],[.71,.96],[.82,.77],[.94,.27],[1,0]]:[[0,0],[.055,.16],[.14,.47],[.23,.79],[.36,.98],[.52,1],[.63,.98],[.74,.81],[.83,.56],[.94,.17],[1,0]];
+  const zs=lowDetail?[0,.075,.13,.23,.31,.45,.48,.52,.56,.71,.81,.94,1]:[0,.035,.075,.13,.19,.25,.31,.38,.45,.48,.52,.56,.63,.69,.75,.81,.87,.94,.975,1],us=lowDetail?[-1,-.85,-.60,-.48,0,.48,.60,.85,1]:[-1,-.94,-.85,-.72,-.60,-.48,-.35,-.18,0,.18,.35,.48,.60,.72,.85,.94,1];
+  const at=(t,u)=>{let theta=Math.abs(u)*Math.PI*.5,H=base+(roof-base)*coachSpline(keys,t,1),crowd=Math.sin(Math.PI*t),width=bw*(.87+.13*Math.pow(Math.max(0,crowd),.66)),x=Math.sign(u)*width*Math.pow(Math.sin(theta),.78),y=base+(H-base)*Math.pow(Math.max(0,Math.cos(theta)),tall?.43:.69),z=cz+(t-.5)*len+(t-.5)*(-.07)*u*u;return[x,y,z]};
+  return {grid:coachGrid(us,zs,at),zs,us,tall,bus}
+ });
+ for(let j=0;j<v.zs.length-1;j++)for(let i=0;i<v.us.length-1;i++){
+  const t=(v.zs[j]+v.zs[j+1])*.5,u=Math.abs((v.us[i]+v.us[i+1])*.5),rearWin=t>.061&&t<(v.tall?.22:.32)&&u<.79,frontWin=t>.715&&t<.947&&u<.79;
+  const sideWin=u>.52&&u<.95&&t>.13&&t<.89&&!(t>.475&&t<.53)&&(!v.bus||!(t>.29&&t<.325)&&!(t>.70&&t<.75));
+  const gasket=(rearWin||frontWin||sideWin)&&(u>.86||t<.082||t>.925||t>.455&&t<.481||t>.525&&t<.55);
+  const surface=rearWin||frontWin||sideWin?(gasket?5:2):1;
+  const hex=surface===2?(rearWin?'#365164':frontWin?'#48677a':'#38576b'):surface===5?'#242a30':c;
+  coachQuad(v.grid[j][i],v.grid[j][i+1],v.grid[j+1][i+1],v.grid[j+1][i],hex,-surface,1);
+ }
+}
+function coachEllipsoid(x,y,z,rx,ry,rz,c,mat=-1,n=12,m=6){
+ for(let j=0;j<m;j++)for(let i=0;i<n;i++){
+  function point(a,b){let phi=a*2*Math.PI/n,t=-Math.PI*.5+b*Math.PI/m,N=[Math.cos(t)*Math.cos(phi),Math.sin(t),Math.cos(t)*Math.sin(phi)];return{p:[x+N[0]*rx,y+N[1]*ry,z+N[2]*rz],n:norm([N[0]/rx,N[1]/ry,N[2]/rz])}}
+  coachQuad(point(i,j),point(i+1,j),point(i+1,j+1),point(i,j+1),c,mat,1)
+ }
+}
+// A curved (not cuboid) fascia strip with tapered outer ends and a wrapped lip.
+function coachBand(x0,x1,y,h,z,curve,hw,c,mat,bulge=.022,steps=10){
+ const profile=(x,t)=>{let u=(x-x0)/Math.max(.001,x1-x0),edge=Math.min(u,1-u),taper=.55+.45*Math.min(1,edge*steps),s=Math.sign(z),zz=z-s*curve*(x/hw)**2+s*bulge*Math.sin(Math.PI*t);
+ return {p:[x,y+h*(.5+(t-.5)*taper),zz],n:norm([x/hw*curve*.65, (t-.5)*.8,s])}};
+ const rows=h>.15?3:2;for(let i=0;i<steps;i++)for(let j=0;j<rows;j++){let a=mix(x0,x1,i/steps),b=mix(x0,x1,(i+1)/steps),u=j/rows,v=(j+1)/rows;coachQuad(profile(a,u),profile(b,u),profile(b,v),profile(a,v),c,mat,1)}
+}
+
 function realisticCoachwork(m,c,cfg,w,p,type,steer,distance){
  const [A,B,C,D,bottom,top,r,axle,baseRoof,baseLength]=p,
  off=['pickup','suv','jeep','sixwheel'].includes(type),sport=['wedge','hyper','drift','coupe','ev'].includes(type),
  accent=m.accent||'#aeb9bd',rubber='#242a30',glass='#38576b',trim='#84939b',classic=type==='classic',
  roof=classic?1.64:baseRoof,len=classic?2.12:baseLength,cz=type==='pickup'||type==='sixwheel'?.43:type==='hyper'?-.16:0,
  axles=type==='sixwheel'?[-1.28,-.35,1.28]:[-axle,axle],rear=-2.025,front=2.025;
- // Longitudinal section interpolation: rounded bumpers, wheel arches and crowned sheet metal.
- const key=[[rear,A*.89,top*.79],[-1.95,A,top*.86],[-1.70,B*.96,top*.97],[-1.48,B,top],[-.65,(B+C)/2,top],[.65,C,top],[1.37,C,top],[1.74,mix(C,D,.65),top*.85],[1.96,D,top*(sport?.64:.80)],[front,D*.89,top*(sport?.62:.77)]];
- function section(z){let i=0;while(i<key.length-2&&z>key[i+1][0])i++;let a=key[i],b=key[i+1],t=clamp((z-a[0])/(b[0]-a[0]),0,1);return [mix(a[1],b[1],t)*w*.5,mix(a[2],b[2],t)]}
- function arch(z,h){let y=bottom;for(let a of axles){let d=Math.abs(z-a),rr=r+.045;if(d<rr)y=Math.max(y,r+.025+Math.sqrt(Math.max(0,rr*rr-d*d)))}return Math.min(h-.105,y)}
- const zs=[...key.map(q=>q[0]),...axles.flatMap(a=>[-1,-.86,-.65,-.35,0,.35,.65,.86,1].map(t=>a+t*(r+.045)))].filter(v=>v>=rear&&v<=front).sort((a,b)=>a-b).filter((v,i,a)=>i===0||v-a[i-1]>.005);
- function ring(z){let [h,t]=section(z),lo=arch(z,t);return [[0,t+.017,z],[h*.76,t,z],[h*.94,t-.033,z],[h,t-.098,z],[h*.985,Math.max(lo,t-.20),z],[h*.89,lo,z],[0,lo-.035,z]]}
- for(let i=0;i<zs.length-1;i++){let a=ring(zs[i]),b=ring(zs[i+1]);for(let s of [-1,1]){const pt=q=>[s*q[0],q[1],q[2]];for(let j=0;j<a.length-1;j++)quad(pt(a[j]),pt(b[j]),pt(b[j+1]),pt(a[j+1]),j===5?rubber:c,[1.09,1.04,.98,.89,.76,.58][j]);}}
- for(let z of [rear,front]){let a=ring(z);for(let s of [-1,1])for(let j=0;j<a.length-1;j++)tri([0,(bottom+section(z)[1])*.5,z],[s*a[j][0],a[j][1],z],[s*a[j+1][0],a[j+1][1],z],c,.88)}
+ const hull=coachHull(w,p,type),{section,arch,zs}=hull;
+ drawCoachHull(hull,c);
  for(let s of [-1,1])for(let a of axles)roadWheel(s*w*(off?.49:.445),r+.025,a,r,off?.36:.265,rim(m),distance/r,a>0?clamp(steer*.29,-.32,.32):0);
- // Follow the crowned trunk surface with restrained shut lines: not coplanar decals.
- const deckPoint=(s,z,k)=>{let [h,t]=section(z);return[s*h*k,t+.018+.017*(1-k/.76),z]};
- if(!['classic','muscle','luxury','coupe'].includes(type))for(let s of [-1,1]){for(let i=0;i<zs.length-1;i++){let a=zs[i],b=zs[i+1];if(a< -1.90||b>-.99)continue;quad(deckPoint(s,a,.69),deckPoint(s,b,.69),deckPoint(s,b,.725),deckPoint(s,a,.725),c,.66)}}
- // A separate stamped boot lid with its own chamfered perimeter and two subtle pressed creases.
- if(classic||type==='muscle'||type==='luxury'||type==='coupe'){
-  const zz=[-1.89,-1.80,-1.57,-1.29,-1.13],ks=[.57,.69,.72,.69,.53],rise=[.012,.022,.031,.029,.014];
-  for(let j=0;j<zz.length-1;j++)for(let s of [-1,1]){
-   const point=(i,k,h)=>{let [a,t]=section(zz[i]);return[s*a*k,t+.018+.017*(1-k/.76)+h,zz[i]]};
-   matQuad(point(j,0,rise[j]),point(j+1,0,rise[j+1]),point(j+1,ks[j+1]*.82,rise[j+1]),point(j,ks[j]*.82,rise[j]),c,1.01,-1);
-   matQuad(point(j,ks[j]*.82,rise[j]),point(j+1,ks[j+1]*.82,rise[j+1]),point(j+1,ks[j+1],.008),point(j,ks[j],.008),c,.87,-1);
-   matQuad(point(j,ks[j],.018),point(j+1,ks[j+1],.018),point(j+1,ks[j+1]+.032,.016),point(j,ks[j]+.032,.016),c,.64,-1);
-  }
+ // Flush shut lines instead of an oversized slab on the trunk lid.
+ const seam=(z,u)=>{let q=hull.at(z,u);return[q[0],q[1]+.010,q[2]]};
+ if(['classic','muscle','luxury','coupe'].includes(type))for(let s of [-1,1]){
+  const a=-1.85,b=-1.01,steps=8;
+  for(let i=0;i<steps;i++){let z0=mix(a,b,i/steps),z1=mix(a,b,(i+1)/steps);matQuad(seam(z0,s*.60),seam(z1,s*.60),seam(z1,s*.623),seam(z0,s*.623),c,.70,-1)}
+  matQuad(seam(a,0),seam(a,s*.62),seam(a+.022,s*.62),seam(a+.022,0),c,.70,-1)
  }
  // Thin inset rear bumper, lamp housings, license plate and balanced front fascia.
  let [rw,rt]=section(rear),[fw,ft]=section(front);
- beveledPanel(0,bottom+.01,rear-.025,rw*1.92,.17,.19,c,.035,-1);
- beveledPanel(0,bottom+.015,rear-.105,rw*1.69,.062,.07,'#222b31',.012,-5);
+ coachBand(-rw*.99,rw*.99,bottom+.015,.205,rear-.028,.22,rw,c,-1,.038,16);
+ coachBand(-rw*.82,rw*.82,bottom+.025,.07,rear-.077,.20,rw,'#222b31',-5,.01,12);
  beveledPanel(0,bottom+.13,rear-.077,rw*.72,.16,.065,'#343c42',.016,-5);
  box(0,bottom+.145,rear-.117,rw*.54,.112,.012,'#e7e9e2');
  const plateFont=['111100111','111010010','000111000','111101111','111011110','101111001'];
@@ -273,24 +347,25 @@ function realisticCoachwork(m,c,cfg,w,p,type,steer,distance){
  }
  box(0,bottom+.269,rear-.123,rw*.24,.021,.015,'#b4c4ce');
  box(0,rt-.07,rear-.031,rw*.20,.030,.018,trim);
- beveledPanel(0,bottom+.01,front+.025,fw*1.91,.16,.18,c,.025,-1);
- beveledPanel(0,bottom+.016,front+.10,fw*1.72,.065,.065,rubber,.012,-5);
+ coachBand(-fw*.99,fw*.99,bottom+.015,.178,front+.025,.22,fw,c,-1,.033,16);
+ coachBand(-fw*.83,fw*.83,bottom+.025,.06,front+.071,.20,fw,rubber,-5,.01,12);
  box(0,bottom+.17,front+.028,fw*.87,.15,.043,type==='ev'?'#465563':'#272f36');
  for(let i=0;i<4;i++)box(0,bottom+.185+i*.029,front+.055,fw*.74,.010,.009,trim);
  for(let s of [-1,1]){
-  const lampW=rw*.62,headW=fw*.68;
-  beveledPanel(s*rw*.57,rt-.195,rear-.038,lampW*1.16,.155,.095,'#321d25',.017,-5);
-  beveledPanel(s*rw*.57,rt-.178,rear-.073,lampW,.117,.045,'#9d3646',.01,-2);
-  box(s*rw*.59,rt-.14,rear-.104,lampW*.86,.024,.016,'#f14c44');
-  box(s*rw*.59,rt-.090,rear-.104,lampW*.84,.019,.016,keys.brake?'#f45157':'#c53c46');
-  box(s*rw*.38,rt-.165,rear-.104,lampW*.21,.025,.014,'#e8c5a5');
-  box(s*fw*.59,ft-.14,front+.028,headW,.114,.05,'#34414a');
-  box(s*fw*.59,ft-.116,front+.057,headW*.85,.045,.02,'#faffcf');
-  box(s*fw*.70,ft-.06,front+.057,headW*.42,.015,.02,'#cbdadf');
-  // LED chambers and side wrap-around lenses are separate solid parts.
-  for(let j=0;j<4;j++)box(s*rw*.56+(j-1.5)*lampW*.20,rt-.141,rear-.112,lampW*.075,.040,.010,'#9d3646');
-  beveledPanel(s*rw*.88,rt-.165,rear+.047,.10,.087,.23,'#9d3646',.013,-2);
-  box(s*rw*.73,bottom+.092,rear-.133,rw*.20,.025,.014,'#9d3646');
+  const x1=rw*.30,x2=rw*.95,xa=Math.min(s*x1,s*x2),xb=Math.max(s*x1,s*x2),fc1=fw*.30,fc2=fw*.96,fa=Math.min(s*fc1,s*fc2),fb=Math.max(s*fc1,s*fc2);
+  // Curved integrated lenses follow the rounded corners, no floating cuboid light blocks.
+  coachBand(xa,xb,rt-.175,.135,rear-.054,.24,rw,'#321d25',-5,.012,8);
+  coachBand(xa+.014,xb-.014,rt-.157,.103,rear-.067,.24,rw,'#9d3646',-2,.016,8);
+  coachBand(xa+.026,xb-.026,rt-.14,.036,rear-.085,.24,rw,'#f14c44',4,.012,8);
+  coachBand(xa+.037,xb-.037,rt-.086,.024,rear-.086,.24,rw,keys.brake?'#f45157':'#c53c46',keys.brake?4:-2,.012,8);
+  coachBand(fa,fb,ft-.14,.118,front+.054,.24,fw,'#34414a',-5,.012,8);
+  coachBand(fa+.023,fb-.023,ft-.115,.056,front+.072,.24,fw,'#faffcf',5,.012,8);
+  // Register two real light sources per end using the same positions as the lenses.
+  if(nightSources&&transform){let rx=s*rw*.60,fx=s*fw*.60;
+   const rearP=transform([rx,rt-.12,rear-.08+.24*(rx/rw)**2]),frontP=transform([fx,ft-.09,front+.08-.24*(fx/fw)**2]);
+   nightSources.push({p:rearP,dir:norm(sub(transform([rx,rt-.12,rear-1]),rearP)),tag:4},{p:frontP,dir:norm(sub(transform([fx,ft-.16,front+1]),frontP)),tag:5});
+  }
+  coachBand(s>0?rw*.68:-rw*.88,s>0?rw*.88:-rw*.68,bottom+.088,.026,rear-.105,.20,rw,'#9d3646',-2,.008,4);
   if(type!=='ev'){
    beveledPanel(s*rw*.66,bottom+.006,rear-.085,.12,.064,.17,'#767f86',.016,-3);
    box(s*rw*.66,bottom+.017,rear-.178,.078,.032,.018,'#161b20');
@@ -298,45 +373,17 @@ function realisticCoachwork(m,c,cfg,w,p,type,steer,distance){
   // Parking sensors and lower grille channels, kept flush with the bumper.
   for(let j=0;j<2;j++)box(s*rw*(.25+j*.45),bottom+.114,rear-.13,.023,.023,.009,'#39434d');
  }
- // Glazing floats inside painted pillars instead of replacing the whole cabin face.
- const lerp3=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
- function pane(a,b,d,e,col){quad(a,b,d,e,c,.92);
-  const u=.065,v=.08,aa=lerp3(a,b,u),bb=lerp3(b,a,u),dd=lerp3(d,e,u),ee=lerp3(e,d,u),
-  q=[lerp3(aa,ee,v),lerp3(bb,dd,v),lerp3(dd,bb,v),lerp3(ee,aa,v)];
-  // Offset along outward normal avoids coplanar flicker on all four sides.
-  const n=norm(cross(sub(b,a),sub(e,a)));const center=q.reduce((v,p)=>v.map((x,i)=>x+p[i]/4),[0,0,0]);if(n[0]*center[0]+n[2]*(center[2]-cz)<0)n.forEach((v,i)=>n[i]=-v);
-  const o=p=>p.map((x,i)=>x+n[i]*.008);quad(...q.map(o),rubber);
-  const q2=q.map((p,i)=>lerp3(p,center,.045)).map(p=>p.map((x,i)=>x+n[i]*.012));quad(...q2,col);
-  // A subtle gradient band within the glass catches the sky.
-  // Rear window heating lines, integrated into the glass plane. Lines are tiny and opaque rather than floating.
-  if(n[2]<-.45){for(let j=1;j<=4;j++){let t=j/5,aa=lerp3(q2[0],q2[3],t),bb=lerp3(q2[1],q2[2],t),cc=lerp3(q2[1],q2[2],t+.020),dd=lerp3(q2[0],q2[3],t+.020);
-   matQuad(...[aa,bb,cc,dd].map(p=>p.map((x,i)=>x+n[i]*.005)),'#486579',.84,-2)}}
-  const a2=lerp3(q2[3],q2[0],.17),b2=lerp3(q2[2],q2[1],.17);
-  quad(...[a2,b2,q2[2],q2[3]].map(p=>p.map((x,i)=>x+n[i]*.003)),'#617c8f',.75);
- }
+ // The entire cabin is one continuously curved surface. Window regions have their
+ // own material IDs and share the interpolated normals with the painted roof and pillars.
  if(roof>0){
-  let base=top+.016,f=cz+len*.5,b=cz-len*.5,tf=f-(off?.14:.43),tb=b+(off?.14:classic?.40:.32),
-  bw=w*(off?.40:.405),tw=w*(off?.36:.335),rh=roof-.045;
-  const pt=(s,y,z,x)=>[s*x,y,z];
-  pane(pt(-1,base,b,bw),pt(1,base,b,bw),pt(1,rh,tb,tw),pt(-1,rh,tb,tw),'#365164');
-  pane(pt(1,base,f,bw),pt(-1,base,f,bw),pt(-1,rh,tf,tw),pt(1,rh,tf,tw),'#48677a');
+  let base=top+.043,f=cz+len*.5,b=cz-len*.5;
+  drawCoachCabin(w,base,roof,len,cz,type,c);
   if(classic||type==='luxury'||type==='coupe'||type==='muscle'){
-   beveledPanel(0,base+.048,b-.018,w*.29,.064,.08,'#242a30',.012,-5);
-   box(0,base+.069,b-.064,w*.23,.024,.022,keys.brake?'#f45157':'#9d3646');
+   coachBand(-w*.115,w*.115,base+.048,.033,b-.022,.022,w*.2,keys.brake?'#f45157':'#9d3646',keys.brake?4:-2,.008,6);
   }
- 
   for(let s of [-1,1]){
-   let a=pt(s,base,b,bw),b0=pt(s,base,f,bw),d=pt(s,rh,tf,tw),e=pt(s,rh,tb,tw);
-   const count=type==='microbus'||type==='limo'?3:2;
-   for(let j=0;j<count;j++){let t=j/count,t1=(j+1)/count;pane(lerp3(a,b0,t),lerp3(a,b0,t1),lerp3(e,d,t1),lerp3(e,d,t),glass)}
-   quad(pt(s,rh,tb,tw),pt(s,rh,tf,tw),pt(s,roof,tf+.02,tw*.72),pt(s,roof,tb-.02,tw*.72),c,1.03);
-   box(s*w*.47,base+.075,f-.13,.15,.09,.16,c);
-   box(s*w*.47,base+.080,f-.219,.11,.060,.013,'#879ca7');
-  }
-  quad([-tw*.72,roof,tb-.02],[tw*.72,roof,tb-.02],[tw*.72,roof,tf+.02],[-tw*.72,roof,tf+.02],c,1.09);
-  for(let zz of [tb,tf]){let ds=zz===tb?-1:1;quad([-tw,rh,zz],[tw,rh,zz],[tw*.72,roof,zz+ds*.02],[-tw*.72,roof,zz+ds*.02],c,1.04)}
-  if(classic||off||type==='luxury'){
-   for(let s of [-1,1])beveledPanel(s*tw*.70,roof-.003,cz,tw*.10,.021,Math.max(.24,tf-tb-.18),c,.007,-1);
+   coachEllipsoid(s*w*.47,base+.12,f-.20,.096,.068,.129,c,-1,10,5);
+   coachEllipsoid(s*w*.47,base+.12,f-.267,.076,.045,.025,'#879ca7',-2,10,4);
   }
   if(classic){
    box(0,roof+.008,cz,.65,.06,.27,rubber);box(0,roof+.059,cz,.57,.135,.21,'#ffde64');
@@ -350,7 +397,7 @@ function realisticCoachwork(m,c,cfg,w,p,type,steer,distance){
  }
  // Door shut lines and thin checker/racing trim follow the actual curved side surface.
  for(let s of [-1,1]){
-  function side(z,y){let a=ring(z),t=clamp((a[3][1]-y)/Math.max(.001,a[3][1]-a[5][1]),0,1);return[s*(mix(a[3][0],a[5][0],t)+.012),y,z]}
+  function side(z,y){let lo=.62,hi=1;for(let i=0;i<9;i++){let u=(lo+hi)*.5;if(hull.at(z,s*u)[1]>y)lo=u;else hi=u}let q=hull.at(z,s*(lo+hi)*.5);return[q[0]+s*.012,q[1],q[2]]}
   for(let zz of [-.64,.52]){let hi=section(zz)[1]-.105,lo=arch(zz,section(zz)[1])+.026;if(lo<hi-.035)quad(side(zz,lo),side(zz+.014,lo),side(zz+.014,hi),side(zz,hi),'#343a3e',.87)}
   let hy=top-.145;
   for(let zz of [-.40,.41]){let ps=side(zz,hy);beveledPanel(ps[0]+s*.005,hy-.008,zz,.038,.045,.18,'#343a3e',.009,-5);
@@ -360,20 +407,21 @@ function realisticCoachwork(m,c,cfg,w,p,type,steer,distance){
   if(classic||cfg.stripe==='taxi')for(let i=0;i<12;i++){let a=-1.24+i*.2,b=a+.197,y=top-.11;quad(side(a,y-.075),side(b,y-.075),side(b,y-.005),side(a,y-.005),i%2?'#e1ddc7':rubber)}
   if(m.accent){let a=-.70,b=.72,y=top-.23;quad(side(a,y),side(b,y),side(b,y+.035),side(a,y+.035),accent)}
  }
- if(cfg.stripe==='race')for(let s of [-1,1])for(let i=0;i<zs.length-1;i++){let a=zs[i],b=zs[i+1];if(a<.95)continue;let y=section(a)[1]+.021,t=section(b)[1]+.021;quad([s*.15-.035,y,a],[s*.15+.035,y,a],[s*.15+.035,t,b],[s*.15-.035,t,b],'#edf2f2')}
+ if(cfg.stripe==='race')for(let s of [-1,1])for(let i=0;i<zs.length-1;i++){let a=zs[i],b=zs[i+1];if(a<.95)continue;quad(seam(a,s*.10-.026),seam(a,s*.10+.026),seam(b,s*.10+.026),seam(b,s*.10-.026),'#edf2f2')}
 }
 
 function car(x,ground,z,c,taxi,steer=0,hop=0){let m=taxi?model():null,cfg=taxi?setup(m):null,w=taxi?m.width:1.75,forward=norm([(mid(z+1)-mid(z-1))/2+steer*.16,(hill(z+1.2)-hill(z-1.2))/2.4,1]),right=norm(cross([0,1,0],forward)),up=norm(cross(forward,right));let origin=[x,ground+.055+hop,z];transform=p=>[origin[0]+right[0]*p[0]+up[0]*p[1]*(m?m.body:1)+forward[0]*p[2]*(m?m.length:1),origin[1]+right[1]*p[0]+up[1]*p[1]*(m?m.body:1)+forward[1]*p[2]*(m?m.length:1),origin[2]+right[2]*p[0]+up[2]*p[1]*(m?m.body:1)+forward[2]*p[2]*(m?m.length:1)];
+normalTransform=n=>norm(right.map((v,i)=>v*n[0]+up[i]*n[1]/(m?m.body:1)+forward[i]*n[2]/(m?m.length:1)));
 let type=m?bodyType(m):'coupe',p=m?bodyProfile(m):BODY_PROFILES.coupe,A=p[0],B=p[1],C=p[2],D=p[3],bottom=p[4],top=p[5],wheelR=p[6],wheelZ=p[7],roofH=p[8],roofLen=p[9],accent=m?.accent||'#c5d0d5',dark='#25333f',glass='#7097ac';let customRim=taxi?rim(m):'#a5bac4',offroad=['pickup','suv','jeep','buggy','sixwheel'].includes(type),sport=['wedge','hyper','drift','coupe','ev','formula','hover'].includes(type);
 if(taxi&&GFX?.LEVEL>=2)carSurface=carMaterials(c,customRim);
-if(taxi&&GFX?.LEVEL>=2&&(type==='classic'||roofH>0&&!['volt','driller','special_hell'].includes(m.id)&&!['hover','sixwheel','microbus','limo'].includes(type))){realisticCoachwork(m,c,cfg,w,p,type,steer,z);carSurface=null;transform=null;return}
+if(taxi&&GFX?.LEVEL>=2&&(type==='classic'||roofH>0&&!['volt','driller','special_hell'].includes(m.id)&&!['hover','sixwheel','microbus','limo'].includes(type))){realisticCoachwork(m,c,cfg,w,p,type,steer,z);carSurface=null;normalTransform=null;transform=null;return}
 if(type!=='hover')for(let s of [-1,1])for(let f of (type==='sixwheel'?[-1.28,-.35,1.28]:[-1,1].map(n=>n*wheelZ)))(taxi&&GFX?.LEVEL>=2?roadWheel(s*w*(offroad?.51:.48),wheelR+.025,f,wheelR,offroad?.39:.30,customRim,z/wheelR,f>0?clamp(steer*.29,-.32,.32):0):wheel(s*w*(offroad?.51:.48),wheelR+.025,f,wheelR,offroad?.39:.30,customRim));
-let rings=[[-1.95,w*A,top*.82],[-1.55,w*B,top],[1.37,w*C,top],[1.95,w*D,top*(sport?.64:.80)]];for(let i=0;i<3;i++){let a=rings[i],b=rings[i+1],pt=(r,s,t)=>[s*r[1]/2,t?r[2]:bottom,r[0]];quad(pt(a,-1,true),pt(a,1,true),pt(b,1,true),pt(b,-1,true),c,1.07);for(let s of [-1,1])quad(pt(a,s,false),pt(b,s,false),pt(b,s,true),pt(a,s,true),c,s===1?.95:.82)}for(let i of [0,3]){let r=rings[i];quad([-r[1]/2,bottom,r[0]],[r[1]/2,bottom,r[0]],[r[1]/2,r[2],r[0]],[-r[1]/2,r[2],r[0]],c,.88)}
+if(taxi&&GFX?.LEVEL>=2){drawCoachHull(coachHull(w,p,type,2.025,true),c)}else{let rings=[[-1.95,w*A,top*.82],[-1.55,w*B,top],[1.37,w*C,top],[1.95,w*D,top*(sport?.64:.80)]];for(let i=0;i<3;i++){let a=rings[i],b=rings[i+1],pt=(r,s,t)=>[s*r[1]/2,t?r[2]:bottom,r[0]];quad(pt(a,-1,true),pt(a,1,true),pt(b,1,true),pt(b,-1,true),c,1.07);for(let s of [-1,1])quad(pt(a,s,false),pt(b,s,false),pt(b,s,true),pt(a,s,true),c,s===1?.95:.82)}for(let i of [0,3]){let r=rings[i];quad([-r[1]/2,bottom,r[0]],[r[1]/2,bottom,r[0]],[r[1]/2,r[2],r[0]],[-r[1]/2,r[2],r[0]],c,.88)}}
 box(0,bottom+.04,-1.99,w*A*.92,.12,.10,offroad?dark:'#c7d1d6');box(0,bottom+.04,1.99,w*D*.94,.12,.10,dark);
 for(let s of [-1,1]){box(s*w*A*.32,top*.69,-2.015,sport?.39:.28,.12,.045,'#f14c44');box(s*w*D*.31,top*.69,2.015,.28,.12,.045,'#faffcf');if(offroad){box(s*w*.52,bottom+.07,0,.14,.12,2.75,dark);for(let f of [-1,1])box(s*w*.46,top-.10,f*wheelZ,.38,.15,.87,dark)}}box(0,bottom+.19,-2.04,.35,.13,.015,'#f5eace');
 let cabZ=type==='pickup'||type==='sixwheel'?.42:type==='luxury'?-.10:type==='hyper'?-.23:0;
-if(roofH>0){let cabW=w*(offroad?.82:.74),baseW=w*.83,front=cabZ+roofLen*.52,back=cabZ-roofLen*.52,rt=roofH,base=top+.02;let topFront=front-(offroad?.10:.29),topBack=back+(offroad?.09:.26);quad([-cabW/2,rt,topBack],[cabW/2,rt,topBack],[cabW/2,rt,topFront],[-cabW/2,rt,topFront],c,1.08);quad([-baseW/2,base,front],[baseW/2,base,front],[cabW/2,rt,topFront],[-cabW/2,rt,topFront],glass);quad([-baseW/2,base,back],[baseW/2,base,back],[cabW/2,rt,topBack],[-cabW/2,rt,topBack],'#365669');for(let s of [-1,1]){quad([s*baseW/2,base,back],[s*baseW/2,base,front],[s*cabW/2,rt,topFront],[s*cabW/2,rt,topBack],'#668da1');beam([s*baseW/2,base,cabZ],[s*cabW/2,rt,cabZ],.035,c)}if(type==='pickup'){box(0,top+.015,-1.27,w*.70,.04,.90,'#42504e');for(let s of [-1,1])box(s*w*.43,top,-1.24,.15,.27,1.08,c)}if(type==='jeep'){box(0,top,-1.99,.65,.66,.20,dark);for(let s of [-1,1])box(s*.34,rt+.03,0,.09,.08,1.20,accent)}if(type==='hatch'||type==='suv')box(0,rt+.02,0,w*.6,.08,1.1,dark);
-}else{box(0,top,-.25,w*.70,.14,1.25,dark);quad([-w*.42,top,.68],[w*.42,top,.68],[w*.32,top+.47,.4],[-w*.32,top+.47,.4],'#a2d8e6');if(type==='buggy'){for(let s of [-1,1]){beam([s*w*.39,top,-.7],[s*w*.35,top+.77,-.5],.055,dark);beam([s*w*.35,top+.77,-.5],[s*w*.36,top+.72,.63],.055,dark)}beam([-w*.35,top+.77,-.5],[w*.35,top+.77,-.5],.055,dark)}if(taxi)for(let s of [-1,1])if(s<0||stage===1){sphere(s*.36,top+.21,-.25,.21,.23,.17,s<0?'#d9753b':trouble?'#cf4144':'#da5e91');sphere(s*.36,top+.48,-.23,.15,.17,.15,'#e2af85');sphere(s*.36,top+.58,-.26,.15,.10,.15,s<0?'#273b3b':trouble?'#a82d35':'#8c386c')}}
+if(roofH>0){let cabW=w*(offroad?.82:.74),baseW=w*.83,front=cabZ+roofLen*.52,back=cabZ-roofLen*.52,rt=roofH,base=top+.02;let topFront=front-(offroad?.10:.29),topBack=back+(offroad?.09:.26);if(taxi&&GFX?.LEVEL>=2){drawCoachCabin(w,base,rt,roofLen,cabZ,type,c,true)}else{quad([-cabW/2,rt,topBack],[cabW/2,rt,topBack],[cabW/2,rt,topFront],[-cabW/2,rt,topFront],c,1.08);quad([-baseW/2,base,front],[baseW/2,base,front],[cabW/2,rt,topFront],[-cabW/2,rt,topFront],glass);quad([-baseW/2,base,back],[baseW/2,base,back],[cabW/2,rt,topBack],[-cabW/2,rt,topBack],'#365669');for(let s of [-1,1]){quad([s*baseW/2,base,back],[s*baseW/2,base,front],[s*cabW/2,rt,topFront],[s*cabW/2,rt,topBack],'#668da1');beam([s*baseW/2,base,cabZ],[s*cabW/2,rt,cabZ],.035,c)}}if(type==='pickup'){box(0,top+.015,-1.27,w*.70,.04,.90,'#42504e');for(let s of [-1,1])box(s*w*.43,top,-1.24,.15,.27,1.08,c)}if(type==='jeep'){box(0,top,-1.99,.65,.66,.20,dark);for(let s of [-1,1])box(s*.34,rt+.03,0,.09,.08,1.20,accent)}if(type==='hatch'||type==='suv')box(0,rt+.02,0,w*.6,.08,1.1,dark);
+}else{box(0,top,-.25,w*.70,.14,1.25,dark);if(taxi&&GFX?.LEVEL>=2){for(let i=0;i<12;i++){let a=-1+i/6,b=a+1/6,pt=(u,t)=>({p:[u*w*mix(.42,.32,t),top+.47*t*(1-.09*u*u),mix(.68,.4,t)-.10*u*u],n:norm([u*.23,.49,.87])});coachQuad(pt(a,0),pt(b,0),pt(b,1),pt(a,1),'#48677a',-2,1)}}else quad([-w*.42,top,.68],[w*.42,top,.68],[w*.32,top+.47,.4],[-w*.32,top+.47,.4],'#a2d8e6');if(type==='buggy'){for(let s of [-1,1]){beam([s*w*.39,top,-.7],[s*w*.35,top+.77,-.5],.055,dark);beam([s*w*.35,top+.77,-.5],[s*w*.36,top+.72,.63],.055,dark)}beam([-w*.35,top+.77,-.5],[w*.35,top+.77,-.5],.055,dark)}if(taxi)for(let s of [-1,1])if(s<0||stage===1){sphere(s*.36,top+.21,-.25,.21,.23,.17,s<0?'#d9753b':trouble?'#cf4144':'#da5e91');sphere(s*.36,top+.48,-.23,.15,.17,.15,'#e2af85');sphere(s*.36,top+.58,-.26,.15,.10,.15,s<0?'#273b3b':trouble?'#a82d35':'#8c386c')}}
 if(m?.id==='special_hell'){for(let q of [-1,1]){beam([q*w*.34,top+.12,-1.45],[q*w*.52,top+.70,-1.87],.095,'#fa6a31');box(q*w*.49,bottom+.10,0,.07,.10,2.40,'#ff7332')}box(0,top*.68,-2.03,w*.78,.075,.04,'#ffa54a')}if(type==='hyper'||type==='drift'||type==='wedge'){let hh=top+(type==='drift'?.43:.24);box(0,hh,-1.60,w*.92,.09,.35,dark);for(let s of [-1,1])box(s*w*.32,top,-1.60,.095,hh-top,.12,dark)}
 if(type==='classic'){box(0,top+.55,.41,.62,.17,.31,'#ffde64');for(let s of [-1,1])for(let j=0;j<10;j++){let xx=s*(w*.48+.02),zz=-1.24+j*.24;quad([xx,top-.11,zz],[xx,top-.11,zz+.24],[xx,top-.01,zz+.24],[xx,top-.01,zz],j%2?'#f5e8c9':dark)}}
 if(type==='muscle'){for(let s of [-1,1])box(s*.23,top+.03,1,.20,.10,.72,dark)}if(type==='ev'){box(0,top*.71,2.023,w*.54,.06,.03,'#a8f3f5');box(0,top*.78,-2.023,w*.72,.055,.03,'#f45157')}if(type==='luxury'){box(0,top*.68,2.03,w*.45,.32,.035,'#c7c7b9');for(let j=-3;j<=3;j++)box(j*.10,top*.68,2.045,.04,.31,.02,'#52616d')}
@@ -386,7 +434,7 @@ if(type==='limo'){for(let q of [-1,1])for(let i=0;i<3;i++){box(q*w*.40,top+.10,-
 if(type==='hover'){for(let q of [-1,1]){for(let zz of [-1.25,1.25]){box(q*w*.45,.45,zz,.42,.21,.65,'#302d46');box(q*w*.45,.41,zz,.33,.06,.47,accent);box(q*w*.45,.27,zz,.21,.10,.30,'#a8fff6')}box(q*w*.48,.55,0,.07,.12,2.75,accent)}box(0,.44,-2.04,w*.72,.16,.22,dark);box(0,.44,-2.18,w*.56,.08,.08,accent)}
 for(let q of [-1,1]){box(q*w*.30,top*.77,-2.056,.25,.045,.025,'#ffb2a1');box(q*w*.28,top*.74,2.055,.25,.045,.025,'#d7faff');if(roofH>0){box(q*w*.41,top+.03,.53,.15,.09,.16,dark);box(q*w*.42,top-.075,-.30,.025,.035,.16,'#a8b2bb')}}if(roofH>0&&type!=='formula')box(0,roofH+.012,0,w*.32,.025,Math.max(.35,roofLen*.38),'#465565');
 if(m?.id==='driller'){drillNose(w,2.02,.71);drillArmor(w,top,2.02,-2.02,roofH);for(let s of [-1,1]){box(s*w*.38,top+.1,-1.18,.25,.55,.72,'#3a343d');box(s*w*.37,top+.66,-1.12,.18,.22,.17,'#ff8a36');box(s*w*.51,bottom+.05,0,.10,.11,2.5,'#ff7b32')}box(0,roofH+.03,.42,w*.72,.12,.19,'#ff9b37')}
-if(taxi&&cfg){if(m.accent)for(let s of [-1,1]){box(s*w*.38,top+.02,1.02,.09,.03,.69,accent);box(s*w*.49,bottom+.12,0,.04,.07,2.22,accent)}if(cfg.stripe==='race')for(let s of [-1,1])box(s*.16,top+.03,1.02,.10,.03,.83,'#edf6ff');if(cfg.stripe==='taxi'&&type!=='classic')for(let s of [-1,1])for(let j=0;j<10;j++){let xx=s*(w*.48+.02),zz=-1.1+j*.22;quad([xx,top-.12,zz],[xx,top-.12,zz+.22],[xx,top-.02,zz+.22],[xx,top-.02,zz],j%2?'#f5e8c9':dark)}}carSurface=null;transform=null}
+if(taxi&&cfg){if(m.accent)for(let s of [-1,1]){box(s*w*.38,top+.02,1.02,.09,.03,.69,accent);box(s*w*.49,bottom+.12,0,.04,.07,2.22,accent)}if(cfg.stripe==='race')for(let s of [-1,1])box(s*.16,top+.03,1.02,.10,.03,.83,'#edf6ff');if(cfg.stripe==='taxi'&&type!=='classic')for(let s of [-1,1])for(let j=0;j<10;j++){let xx=s*(w*.48+.02),zz=-1.1+j*.22;quad([xx,top-.12,zz],[xx,top-.12,zz+.22],[xx,top-.02,zz+.22],[xx,top-.02,zz],j%2?'#f5e8c9':dark)}}carSurface=null;normalTransform=null;transform=null}
 
 /* Garage economy: persisted per browser, per-car upgrades and customization. */
 const MODELS=[
@@ -581,7 +629,20 @@ function makeTraffic(pos,index,lane){let f=fleet(),i=Math.abs(index)%f.types.len
 function seedTraffic(){traffic=[];fleetSerial=0;for(let i=0;i<12;i++){let pos=z+33+i*Math.max(16,23-(profile.level-1)*.5)+rand(i)*10;traffic.push(makeTraffic(pos,fleetSerial++))}}
 function trafficVehicle(t,player=false){let v=VEHICLES[t.kind]||VEHICLES.sedan,c=t.color,w=v.w,l=v.l,h=v.h,r=v.r,shape=v.shape;let z=t.z,x=mid(z)+t.lane,ground=hill(z)+(player?jump:0),forward=norm([(mid(z+1)-mid(z-1))/2,(hill(z+1.2)-hill(z-1.2))/2.4,1]),right=norm(cross([0,1,0],forward)),up=norm(cross(forward,right)),roll=t.roll||0,cs=Math.cos(roll),sn=Math.sin(roll),dir=t.reverse?-1:1,origin=[x,ground+.055+Math.abs(sn)*w*.62,z];transform=p=>origin.map((val,i)=>val+right[i]*(p[0]*cs-p[1]*sn)*dir+up[i]*(p[0]*sn+p[1]*cs)+forward[i]*p[2]*dir);
 if(t.kind==='riksha'||t.kind==='tuktuk'){let front=l*.5,back=-front;wheel(0,r,front-.22,r,.22,'#a5bac4');for(let side of [-1,1])wheel(side*w*.45,r,back+.44,r,.23,'#a5bac4');box(0,.27,-.23,w,.45,l*.70,c);box(0,.40,front-.33,w*.55,.60,.48,c);box(0,.64,-.42,w*.78,.24,.70,'#394957');for(let side of [-1,1]){box(side*w*.43,.70,-.83,.07,1.05,.08,'#9bafb4');beam([side*w*.32,.75,front-.43],[side*w*.42,h-.14,.38],.045,'#b7c8ce')}box(0,h-.16,-.25,w*.99,.16,l*.79,t.kind==='riksha'?'#e4be42':'#34445a');quad([-w*.3,.94,front-.51],[w*.3,.94,front-.51],[w*.39,h-.18,.38],[-w*.39,h-.18,.38],'#8db8c6');box(0,.80,front-.07,.25,.16,.045,'#fff2b6');for(let side of [-1,1])box(side*w*.31,.53,back+.04,.20,.12,.04,'#de4841');transform=null;return}
-let front=l*.5,back=-front,bodyY=r*.87,bodyH=shape==='sport'?.42:shape==='bus'?.53:.54,bodyTop=bodyY+bodyH,glass='#80a8b8',darkglass='#37596e';for(let side of [-1,1])for(let q of [-1,1])wheel(side*w*.48,r,q*l*.32,r,.31,shape==='sport'?'#c5c6ce':'#a5bac4');let detail=v.detail||'';if(['wedge','ev','muscle','drift'].includes(detail)){let rings=[[-l*.5,w*.81,bodyTop*.85],[-l*.30,w,bodyTop],[l*.30,w,bodyTop],[l*.50,w*.73,bodyTop*.78]];for(let i=0;i<3;i++){let a=rings[i],b=rings[i+1],pt=(q,s,t)=>[s*q[1]/2,t?q[2]:bodyY,q[0]];quad(pt(a,-1,1),pt(a,1,1),pt(b,1,1),pt(b,-1,1),c);for(let side of [-1,1])quad(pt(a,side,0),pt(b,side,0),pt(b,side,1),pt(a,side,1),c,.86)}for(let i of [0,3]){let q=rings[i];flatRect(0,bodyY,q[0],q[1],q[2]-bodyY,c)}}else box(0,bodyY,0,w,bodyH,l,c);box(0,bodyY+.02,back-.045,w*.94,.11,.08,'#a4a9a9');box(0,bodyY+.02,front+.045,w*.94,.11,.08,'#a4a9a9');
+let front=l*.5,back=-front,bodyY=r*.87,bodyH=shape==='sport'?.42:shape==='bus'?.53:.54,bodyTop=bodyY+bodyH,glass='#80a8b8',darkglass='#37596e';for(let side of [-1,1])for(let q of [-1,1])wheel(side*w*.48,r,q*l*.32,r,.31,shape==='sport'?'#c5c6ce':'#a5bac4');let detail=v.detail||'',curved=GFX?.LEVEL>=2&&!['bus','van','kei','suv','pickup'].includes(shape)&&Math.abs(z-(camBasis?.cam?.[2]??z))<48;
+if(curved){
+ normalTransform=n=>norm(right.map((_,i)=>right[i]*(n[0]*cs-n[1]*sn)*dir+up[i]*(n[0]*sn+n[1]*cs)+forward[i]*n[2]*dir));
+ const sport=shape==='sport',hatch=shape==='hatch',cab=detail==='cab',kind=sport?'wedge':hatch?'hatch':cab?'luxury':'classic',half=l*.5,axle=l*.32*2.025/half;
+ const hull=coachHull(w,[.92,1,1,.86,bodyY,bodyTop,r,axle],kind,half,true);
+ drawCoachHull(hull,c);drawCoachCabin(w,bodyTop-.015,h,l*(cab?.65:detail==='wagon'?.67:hatch?.63:sport?.53:.57),hatch?-l*.07:0,kind,c,true);
+ const [rw]=hull.section(-half),[fw]=hull.section(half);
+ for(let side of [-1,1]){let a=side<0?-rw*.95:rw*.35,b=side<0?-rw*.35:rw*.95;coachBand(a,b,bodyY+.24,.095,-half-.052,.21*half/2.025,rw,'#e54b43',4,.012,4);let fa=side<0?-fw*.92:fw*.33,fb=side<0?-fw*.33:fw*.92;coachBand(fa,fb,bodyY+.23,.08,half+.051,.21*half/2.025,fw,'#fff0c8',5,.01,4)}
+ if(shape==='taxi')box(0,h+.025,0,w*.45,.12,.27,'#f9df66');
+ if(sport){box(0,bodyTop+.22,back+.20,w*.94,.065,.23,'#26323c');for(let s of [-1,1])box(s*w*.28,bodyTop,back+.20,.08,.23,.08,'#26323c')}
+ box(0,bodyY+.12,back-.08,.32,.11,.015,'#eae5d0');
+ normalTransform=null;transform=null;return;
+}
+if(['wedge','ev','muscle','drift'].includes(detail)){let rings=[[-l*.5,w*.81,bodyTop*.85],[-l*.30,w,bodyTop],[l*.30,w,bodyTop],[l*.50,w*.73,bodyTop*.78]];for(let i=0;i<3;i++){let a=rings[i],b=rings[i+1],pt=(q,s,t)=>[s*q[1]/2,t?q[2]:bodyY,q[0]];quad(pt(a,-1,1),pt(a,1,1),pt(b,1,1),pt(b,-1,1),c);for(let side of [-1,1])quad(pt(a,side,0),pt(b,side,0),pt(b,side,1),pt(a,side,1),c,.86)}for(let i of [0,3]){let q=rings[i];flatRect(0,bodyY,q[0],q[1],q[2]-bodyY,c)}}else box(0,bodyY,0,w,bodyH,l,c);box(0,bodyY+.02,back-.045,w*.94,.11,.08,'#a4a9a9');box(0,bodyY+.02,front+.045,w*.94,.11,.08,'#a4a9a9');
 if(shape==='bus'||shape==='van'||shape==='kei'||shape==='suv'){let roofW=w*.91,roofD=l*(shape==='bus'?.94:shape==='van'?.84:shape==='suv'?.72:.80),roofZ=shape==='suv'?-.05:0,top=h;box(0,bodyTop,roofZ,roofW,Math.max(.32,top-bodyTop),roofD,c);let yy=bodyTop+.12,wh=Math.max(.2,(top-yy)*.64),n=shape==='bus'?5:shape==='van'?3:2;for(let side of [-1,1])for(let j=0;j<n;j++){let zz=roofZ-roofD*.42+j*roofD*.84/Math.max(1,n-1),ww=roofD*.75/n,sx=side*(roofW/2+.011);quad([sx,yy,zz-ww/2],[sx,yy,zz+ww/2],[sx,yy+wh,zz+ww/2],[sx,yy+wh,zz-ww/2],glass)}for(let f of [-1,1]){let zz=roofZ+f*(roofD/2+.012);quad([-roofW*.39,yy,zz],[roofW*.39,yy,zz],[roofW*.39,yy+wh,zz],[-roofW*.39,yy+wh,zz],darkglass)}if(t.kind==='doubledeck'){for(let side of [-1,1])for(let j=0;j<5;j++){let sx=side*(roofW/2+.015),zz=roofZ-roofD*.42+j*roofD*.21,ww=roofD*.13;quad([sx,bodyTop+.23,zz-ww/2],[sx,bodyTop+.23,zz+ww/2],[sx,bodyTop+.87,zz+ww/2],[sx,bodyTop+.87,zz-ww/2],darkglass);quad([sx,top-.86,zz-ww/2],[sx,top-.86,zz+ww/2],[sx,top-.22,zz+ww/2],[sx,top-.22,zz-ww/2],glass)}box(0,bodyTop+1.05,roofZ,roofW+.03,.17,roofD,'#c52c39')}if(shape==='bus'){box(0,bodyTop-.11,0,w+.022,.10,l*.97,'#f4e3bf');box(0,h-.23,front-.04,w*.62,.15,.035,'#26343d')}if(shape==='suv'){box(0,h+.04,-.11,w*.72,.09,l*.45,'#2d3740');for(let s of [-1,1])box(s*w*.34,h+.05,-.11,.07,.07,l*.49,'#a8b0b3');box(0,bodyTop+.12,back-.14,.75,.70,.25,'#25323b')}}
 else if(shape==='pickup'){let carZ=l*.13,carD=l*.43,roofW=w*.84;box(0,bodyTop,carZ,roofW,h-bodyTop,carD,c);let zz=carZ-carD*.5-.012;quad([-roofW*.38,bodyTop+.16,zz],[roofW*.38,bodyTop+.16,zz],[roofW*.38,h-.11,zz],[-roofW*.38,h-.11,zz],darkglass);for(let side of [-1,1]){let xx=side*(roofW/2+.012);quad([xx,bodyTop+.15,carZ-carD*.38],[xx,bodyTop+.15,carZ+carD*.38],[xx,h-.12,carZ+carD*.38],[xx,h-.12,carZ-carD*.38],glass);box(side*w*.435,bodyTop,-l*.27,.14,.27,l*.43,c)}box(0,bodyTop,-l*.46,w,.29,.12,c);box(0,bodyTop+.015,-l*.27,w*.76,.03,l*.39,'#4e4b45')}
 else{let sport=shape==='sport',hatch=shape==='hatch',cab=detail==='cab',roofW=w*(cab?.86:.78),roofD=l*(cab?.65:detail==='wagon'?.67:hatch?.56:sport?.39:.44),roofZ=hatch?-l*.10:0,top=h;box(0,bodyTop,roofZ,roofW,Math.max(.20,top-bodyTop),roofD,c);for(let f of [-1,1]){let z0=roofZ+f*(roofD/2+.02);quad([-roofW*.43,bodyTop+.03,z0],[roofW*.43,bodyTop+.03,z0],[roofW*.38,top-.04,z0],[-roofW*.38,top-.04,z0],darkglass)}for(let side of [-1,1]){let sx=side*(roofW/2+.013);quad([sx,bodyTop+.05,roofZ-roofD*.42],[sx,bodyTop+.05,roofZ+roofD*.42],[sx,top-.055,roofZ+roofD*.34],[sx,top-.055,roofZ-roofD*.34],glass)}if(sport){box(0,bodyTop+.22,back+.20,w*.94,.09,.26,'#26323c');for(let s of [-1,1])box(s*w*.28,bodyTop,back+.20,.10,.23,.09,'#26323c');for(let s of [-1,1])box(s*.11,bodyTop+.011,front-l*.16,.10,.022,l*.26,'#e1e6e5')}if(shape==='taxi'){box(0,top+.035,roofZ,w*.45,.15,.33,'#f9df66');for(let side of [-1,1])for(let j=0;j<7;j++){let xx=side*(w/2+.012),zz=-l*.32+j*l*.09;quad([xx,bodyY+.28,zz],[xx,bodyY+.28,zz+l*.09],[xx,bodyY+.38,zz+l*.09],[xx,bodyY+.38,zz],j%2?'#f4e8cf':'#2f3441')}}}
@@ -655,7 +716,7 @@ function drawMorphFX(px){if(!voltActive())return;if(pulseTime>0||scanFlash>0){le
 function drawMorphPassenger(px){if(stage!==1||!voltActive()||(!scannedForm()&&morphBlend<.5))return;let x=px+.42,y=hill(z)+jump+passengerSeatHeight()-.23,zz=z-.24;box(x,y-.12,zz,.52,.15,.50,'#2c4151');box(x,y,zz-.24,.52,.40,.12,'#e9af4a');sphere(x,y+.24,zz,.18,.22,.16,trouble?'#cf4144':'#da5e91');sphere(x,y+.50,zz,.14,.16,.14,'#e2af85');sphere(x,y+.60,zz,.15,.09,.15,trouble?'#a82d35':'#8c386c')}
 function drawPlayerRaw(px){if(!voltActive()){car(px,hill(z),z,paint(),true,steer,jump);return}let form=scannedForm();if(morphBlend<.66){let first=verts.length;if(form)trafficVehicle({kind:form.kind,color:form.color,z,lane:offset},true);else car(px,hill(z),z,paint(),true,steer,jump);let k=1-clamp(morphBlend/.66,0,1)*.86,baseY=hill(z)+jump;for(let i=first;i<verts.length;i+=6){verts[i]=px+(verts[i]-px)*k;verts[i+1]=baseY+(verts[i+1]-baseY)*k;verts[i+2]=z+(verts[i+2]-z)*k}}if(morphBlend>.10)drawVoltRobot(px,hill(z)+jump,z,(morphBlend-.10)/.90);drawMorphPassenger(px);drawMorphFX(px)}
 const CHALLENGES=[{id:'nitro',name:'Gebruik 4 sec nitro',goal:4},{id:'distance',name:'Rijd 350 meter',goal:350},{id:'overtake',name:'Haal 5 auto’s in',goal:5},{id:'clean',name:'Rijd 10 sec zonder botsing',goal:10},{id:'air',name:'Spring 3 sec in totaal',goal:3},{id:'ring',name:'Spring door 1 stuntring',goal:1},{id:'coin',name:'Verzamel coins',goal:8},{id:'near',name:'Haal 3 auto’s rakelings in',goal:3},{id:'stunt',name:'Doe 2 stunts',goal:2},{id:'ride',name:'Voltooi 2 taxiritten',goal:2},{id:'box',name:'Open 2 verrassingskisten',goal:2}];
-function drawPlayer(px){let start=verts.length;drawPlayerRaw(px);if(playerRoll){let cs=Math.cos(playerRoll),sn=Math.sin(playerRoll),base=hill(z)+jump;for(let i=start;i<verts.length;i+=6){let X=verts[i]-px,Y=verts[i+1]-base;verts[i]=px+X*cs-Y*sn;verts[i+1]=base+X*sn+Y*cs+Math.abs(sn)*model().width*.65}}}
+function drawPlayer(px){let start=verts.length;drawPlayerRaw(px);if(playerRoll){let cs=Math.cos(playerRoll),sn=Math.sin(playerRoll),base=hill(z)+jump;for(let i=start;i<verts.length;i+=6){let X=verts[i]-px,Y=verts[i+1]-base;verts[i]=px+X*cs-Y*sn;verts[i+1]=base+X*sn+Y*cs+Math.abs(sn)*model().width*.65;if(nightTags&&nightTags[i/6]>=COACH_PACK){const [tag,n]=coachDecode(nightTags[i/6]);nightTags[i/6]=coachEncode(tag,[n[0]*cs-n[1]*sn,n[0]*sn+n[1]*cs,n[2]])}}}}
 let roadItems=[],eventSerial=0,eventWorld='',eventUntil=0,challengeIndex=0,challengeCount=0,challengeDone=0,pickedCoins=0,stunts=0,nearMisses=0,chain=0,chainTime=0,padTime=0,bannerTime=0,passengerClass='normal',passengerLeft=0,passengerClean=true;
 function gameBanner(message){$('toast').style.opacity=0;$('eventBanner').textContent=message;$('eventBanner').style.display='block';bannerTime=2.2}
 function syncChallenge(){let show=phase==='play'&&!trouble&&gameMode!=='duel'&&!drillEvent&&!meteorEvent&&!sprintEvent&&!localEvent;$('challengeHud').style.display=show?'block':'none';if(!show)return;let c=CHALLENGES[challengeIndex%CHALLENGES.length];$('challengeName').textContent=c.name;$('challengeProgress').textContent=Math.floor(challengeCount)+'/'+c.goal;$('challengeFill').style.width=(challengeCount/c.goal*100)+'%'}

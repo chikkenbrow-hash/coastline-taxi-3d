@@ -168,10 +168,12 @@
   function skyRadiance(d,dusk){if(dusk==='night'){const h=Math.max(0,d[1]);return d[1]<0?[.014,.018,.036]:[mix(.065,.011,h),mix(.08,.022,h),mix(.15,.055,h)]}const y=d[1],h=Math.max(0,y),low=dusk?[.58,.30,.18]:[.67,.83,.94],high=dusk?[.065,.16,.37]:[.19,.40,.73],ground=dusk?[.075,.063,.078]:[.22,.25,.23];let c=y<0?ground.map((v,i)=>mix(v,low[i],Math.exp(y*8))):low.map((v,i)=>mix(v,high[i],Math.pow(h,.43)));const sun=Math.pow(Math.max(0,dot3(d,duskLight)),20);return c.map((v,i)=>v+sun*(dusk?[1.0,.38,.12]:[.6,.53,.35])[i])}
   // Runtime equivalent of a PMREM: each cube mip is importance-sampled with GGX roughness.
   function cubeFaces(dusk){const result=[];for(let mip=0;mip<=5;mip++){const n=32>>mip,rough=mip/5;for(let face=0;face<6;face++){const data=new Uint8Array(n*n*4);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const u=2*(x+.5)/n-1,v=2*(y+.5)/n-1,N=unit([[1,-v,-u],[-1,-v,u],[u,1,v],[u,-1,-v],[u,-v,1],[-u,-v,-1]][face]),T=unit(cross3(Math.abs(N[1])>.98?[1,0,0]:[0,1,0],N)),B=cross3(N,T);let c=[0,0,0],w=0;const count=mip?24:1;for(let s=0;s<count;s++){const phi=6.283185*fract(s*.61803398875),a=rough*rough,a2=a*a,ct=mip?Math.sqrt((1-(s+.5)/count)/(1+(a2-1)*(s+.5)/count)):1,st=Math.sqrt(Math.max(0,1-ct*ct)),H=N.map((v,i)=>T[i]*Math.cos(phi)*st+B[i]*Math.sin(phi)*st+v*ct),L=H.map((v,i)=>2*ct*v-N[i]),wt=Math.max(0,dot3(N,L)),rad=skyRadiance(L,dusk);for(let i=0;i<3;i++)c[i]+=rad[i]*wt;w+=wt}const off=(y*n+x)*4;for(let i=0;i<3;i++)data[off+i]=Math.round(sat(c[i]/Math.max(w,.0001)/2)*255);data[off+3]=255}result.push({mip,face,n,data})}}return result}
-  const pbrBaseVS=original=>original.replace('varying vec3 vColor;','attribute float aNight; varying float vNightTag; varying vec3 vColor,vWorld;').replace('vColor=aColor;','vColor=aColor;vWorld=aPos;vNightTag=aNight;');
-  const pbrInstanceVS=iVS.replace('varying vec3 vColor;','varying float vNightTag; varying vec3 vColor,vWorld;').replace('vColor=aTint*aShade;','vColor=aTint;vWorld=p;vNightTag=0.;');
+  // Packed values use a 24-bit-exact integer: signed material/emission code + octahedral normal.
+  const coachDecodeVS=`vec4 decodeCoach(float raw){if(raw<65536.)return vec4(0.,0.,0.,raw);float word=floor(raw/65536.);float bits=raw-word*65536.;vec2 xy=vec2(floor(bits/256.),mod(bits,256.))/255.*2.-1.;vec3 n=vec3(xy,1.-abs(xy.x)-abs(xy.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*mix(vec2(-1.),vec2(1.),step(vec2(0.),n.xy));return vec4(normalize(n),word-9.);}`;
+  const pbrBaseVS=original=>original.replace('varying vec3 vColor;','attribute float aNight; varying float vNightTag; varying vec3 vSmoothNormal; varying vec3 vColor,vWorld;').replace('void main(){',coachDecodeVS+'void main(){').replace('vColor=aColor;','vColor=aColor;vWorld=aPos;vec4 meta=decodeCoach(aNight);vNightTag=meta.w;vSmoothNormal=meta.xyz;');
+  const pbrInstanceVS=iVS.replace('varying vec3 vColor;','varying float vNightTag; varying vec3 vSmoothNormal; varying vec3 vColor,vWorld;').replace('vColor=aTint*aShade;','vColor=aTint;vWorld=p;vNightTag=0.;vSmoothNormal=vec3(0.);');
   const pbrFS=`#extension GL_OES_standard_derivatives : enable
-precision highp float; varying vec3 vColor,vWorld; varying float vDepth,vNightTag;
+precision highp float; varying vec3 vColor,vWorld,vSmoothNormal; varying float vDepth,vNightTag;
 uniform vec3 uCam,fogColor,uRoadA,uRoadB,uEdge,uGroundA,uGroundB,uLine,uCurbA,uCurbB,uCar,uCarRight,uCarForward;
 uniform float uHDR,uStage,uKind,uMaterial,uHeight;
 uniform sampler2D uAlbedo,uNormal,uORM,uShadow0,uShadow1,uShadow2;
@@ -206,7 +208,7 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha
 float unpackDepth(vec4 c){return c.r+c.g/255.+c.b/65025.;}
 float shadowTap(sampler2D tex,vec4 light,float sz,float bias){vec3 p=light.xyz/light.w*.5+.5;if(p.x<.006||p.x>.994||p.y<.006||p.y>.994||p.z<0.||p.z>1.)return 1.;float acc=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){float depth=unpackDepth(texture2D(tex,p.xy+vec2(float(i),float(j))/sz));acc+=step(p.z-bias,depth);}return acc/9.;}
 float shadow(vec3 N){if(uStage<2.5)return 1.;float bias=.0012+.0018*(1.-max(0.,dot(N,uLight)));vec4 P=vec4(vWorld,1.);if(vDepth<25.)return mix(shadowTap(uShadow0,uLight0*P,uShadowSize.x,bias),shadowTap(uShadow1,uLight1*P,uShadowSize.y,bias),smoothstep(20.,25.,vDepth));if(vDepth<65.)return mix(shadowTap(uShadow1,uLight1*P,uShadowSize.y,bias),shadowTap(uShadow2,uLight2*P,uShadowSize.z,bias),smoothstep(54.,65.,vDepth));return mix(shadowTap(uShadow2,uLight2*P,uShadowSize.z,bias),1.,smoothstep(115.,145.,vDepth));}
-void main(){vec3 dx=dFdx(vWorld),dy=dFdy(vWorld),V=normalize(uCam-vWorld);vec3 N=normalize(cross(dx,dy));if(dot(N,V)<0.)N=-N;float m=material(N);vec3 q=vWorld;bool car=uKind>1.5;if(car){vec3 c=vWorld-uCar;q=vec3(dot(c,uCarRight),c.y,dot(c,uCarForward));}vec3 an=abs(N);vec2 uv=an.y>max(an.x,an.z)?q.xz:an.x>an.z?q.zy:q.xy;
+void main(){vec3 dx=dFdx(vWorld),dy=dFdy(vWorld),V=normalize(uCam-vWorld);vec3 N=normalize(cross(dx,dy));if(dot(vSmoothNormal,vSmoothNormal)>.15)N=normalize(vSmoothNormal);if(dot(N,V)<0.)N=-N;float m=material(N);vec3 q=vWorld;bool car=uKind>1.5;if(car){vec3 c=vWorld-uCar;q=vec3(dot(c,uCarRight),c.y,dot(c,uCarForward));}vec3 an=abs(N);vec2 uv=an.y>max(an.x,an.z)?q.xz:an.x>an.z?q.zy:q.xy;
  float scale=m<.5?1.4:m<1.5?.625:m<2.5?1.190476:m<3.5?2.3:m<4.5?.7:m<5.5?3.:m<6.5?3.5:.9;
  vec2 uvScaled=uv*scale;vec3 al=sampleMap(uAlbedo,uvScaled,m).rgb;vec3 nm=sampleMap(uNormal,uvScaled,m).rgb*2.-1.;vec3 orm=sampleMap(uORM,uvScaled,m).rgb;
  float pix=max(length(dFdx(uvScaled*240.)),length(dFdy(uvScaled*240.)));
@@ -250,9 +252,9 @@ void main(){vec3 dx=dFdx(vWorld),dy=dFdy(vWorld),V=normalize(uCam-vWorld);vec3 N
   // Level 4: half-resolution world-space depth/normal prepass, horizon integration at 1 m / .15 m.
   // View depth is encoded in two UNORM8 channels, octahedral view normal in the other two.
   const gbufferFS=`#extension GL_OES_standard_derivatives : enable
-precision highp float;varying vec3 vWorld;varying float vDepth;uniform vec3 uCam,uRight,uUp,uForward;
+precision highp float;varying vec3 vWorld,vSmoothNormal;varying float vDepth;uniform vec3 uCam,uRight,uUp,uForward;
 vec2 octEncode(vec3 n){n/=abs(n.x)+abs(n.y)+abs(n.z);return (n.z>=0.?n.xy:(1.-abs(n.yx))*sign(n.xy+vec2(.000001)))*.5+.5;}
-void main(){vec3 N=normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(dot(N,uCam-vWorld)<0.)N=-N;vec3 viewN=vec3(dot(N,uRight),dot(N,uUp),dot(N,uForward));float z=clamp(vDepth/200.,0.,.99997);vec2 enc=vec2(z,fract(z*255.));enc.x-=enc.y/255.;gl_FragColor=vec4(enc,octEncode(viewN));}`;
+void main(){vec3 N=dot(vSmoothNormal,vSmoothNormal)>.15?normalize(vSmoothNormal):normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(dot(N,uCam-vWorld)<0.)N=-N;vec3 viewN=vec3(dot(N,uRight),dot(N,uUp),dot(N,uForward));float z=clamp(vDepth/200.,0.,.99997);vec2 enc=vec2(z,fract(z*255.));enc.x-=enc.y/255.;gl_FragColor=vec4(enc,octEncode(viewN));}`;
   const gtaoCommon=`precision highp float;varying vec2 vUV;uniform sampler2D uGBuffer;uniform vec3 uResolution;uniform float uAspect;
 float depthAt(vec2 uv){vec2 d=texture2D(uGBuffer,uv).rg;return (d.x+d.y/255.)*200.;}
 vec3 normalAt(vec2 uv){vec2 o=texture2D(uGBuffer,uv).ba*2.-1.;vec3 n=vec3(o,1.-abs(o.x)-abs(o.y));if(n.z<0.)n.xy=(1.-abs(n.yx))*sign(n.xy+vec2(.000001));return normalize(n);}
@@ -483,7 +485,7 @@ void main(){float depth=depthAt(vUV);vec3 P=worldAt(vUV,depth);float car=taxiMas
 
   // Smooth night pipeline: one geometry pass, a small bloom chain and stable analytic light pools.
   // No depth reprojection, temporal history, shadow atlas, ray-marched mist, or second scene render.
-  const smoothNightFS=`precision highp float;varying vec3 vColor,vWorld,vNightCenter;varying float vDepth,vNightTag;
+  const smoothNightFS=`precision highp float;varying vec3 vColor,vWorld,vNightCenter,vSmoothNormal;varying float vDepth,vNightTag;
 uniform vec3 uCam,uCar,uCarRight,uCarForward,uHillsAmp,uHillsFreq,uCurveAmp,uCurveFreq,uRoadA,uRoadB;
 uniform float uHDR,uKind,uMaterial,uNightPart,uStage;
 uniform vec4 uLitePos[8],uLiteDir[8];
@@ -503,7 +505,7 @@ void main(){
  if(uKind>1.5){
   c+=base*.19;
  #ifdef CAR_NORMALS
-  carN=normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(dot(carN,carV)<0.)carN=-carN;
+  carN=dot(vSmoothNormal,vSmoothNormal)>.15?normalize(vSmoothNormal):normalize(cross(dFdx(vWorld),dFdy(vWorld)));if(dot(carN,carV)<0.)carN=-carN;
   float mat=-vNightTag;
   if(mat<.5){float b=col.b,r=col.r,g=col.g;mat=max(max(r,g),b)<.21?4.:b>r*1.22&&g>r*1.12&&b<.8?2.:1.;}
   vec3 q=vWorld-uCar;vec3 local=vec3(dot(q,uCarRight),q.y,dot(q,uCarForward));
@@ -523,7 +525,7 @@ void main(){
   float city=smoothstep(.46-carRough*.28,.69+carRough*.18,.5+.5*cos(24.*atan(R.z,R.x)+vWorld.z*.18));
   float sky=smoothstep(-.16,.45,R.y);
   vec3 env=mix(vec3(.016,.022,.035),vec3(.11,.20,.34),sky);
-  env+=horizon*(vec3(.33,.21,.10)*city+vec3(.045,.07,.10));
+  env+=horizon*(vec3(.47,.27,.12)*city+vec3(.06,.09,.13));
   float reflectionWeight=1.-carRough*.68;
   vec3 L=normalize(vec3(-.41,.63,-.50)),H=normalize(L+carV);
   float nl=max(dot(carN,L),0.),nh=max(dot(carN,H),0.),a=max(.065,carRough*carRough),a2=a*a;
@@ -531,7 +533,7 @@ void main(){
   float G=nl/(nl*(1.-k)+k)*nv/(nv*(1.-k)+k);
   vec3 direct=min(vec3(.42),D*G*F/max(4.*nl*nv,.001))*vec3(.39,.46,.58)*nl;
   c=base*(1.-carMetal)*vec3(.19,.23,.30)*(.58+.42*nl)*(1.-F)+env*F*reflectionWeight*1.65+direct;
-  if(mat<1.5){float coat=pow(1.-nv,3.);c+=env*(.10+.32*coat);c+=base*.24;}
+  if(mat<1.5){float coat=pow(1.-nv,3.);c+=env*(.14+.42*coat);c+=base*.17;}
   if(mat>1.5&&mat<2.5)c+=env*.17*reflectionWeight; // reflective tinted glazing
   if(mat>2.5&&mat<3.5)c+=base*.055; // subdued machined-metal ambient
  #endif
