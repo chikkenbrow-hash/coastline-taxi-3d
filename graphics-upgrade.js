@@ -487,7 +487,22 @@ void main(){
  vec3 c=base*vec3(.042,.065,.115);c=mix(c,vec3(.016,.023,.039)*(1.+.13*sin(vWorld.z*1.9+vWorld.x*3.1)),wet*.90);
  float tag=vNightTag;
  if(uNightPart>.5){if(uNightPart<1.5){float k=hash(floor(vNightCenter.xz*3.1)+floor(vNightCenter.y*2.5));tag=k<.48?(k<.052?2.:1.):0.;}else tag=uNightPart<2.5?3.:7.;}
- if(uKind>1.5)c+=base*.19;
+ if(uKind>1.5){
+  c+=base*.19;
+ #ifdef CAR_NORMALS
+  // Clearcoat from the real face normal, not a screen-space overlay.
+  vec3 V=normalize(uCam-vWorld),N=normalize(cross(dFdx(vWorld),dFdy(vWorld)));
+  if(dot(N,V)<0.)N=-N;
+  float lum=max(max(col.r,col.g),col.b);
+  float polished=smoothstep(.18,.56,lum);
+  float fres=pow(1.-clamp(dot(N,V),0.,1.),4.);
+  vec3 R=reflect(-V,N);
+  float sky=smoothstep(-.30,.65,R.y);
+  float gloss=pow(max(0.,dot(R,normalize(vec3(-.2,.73,-.60)))),23.);
+  c+=base*(.10+.16*max(N.y,0.));
+  c+=polished*(vec3(.11,.18,.27)*(.13+.32*sky+.34*fres)+vec3(.43,.34,.21)*gloss*.43);
+ #endif
+ }
  else if(uKind>.5)c+=base*.065;
  if(tag>.5){float emission=tag<2.5?1.25:tag<3.5?3.8:tag<4.5?3.2:tag<5.5?3.4:tag<6.5?.7:1.75;c+=tintLight(tag)*emission;}
  if(vDepth<72.)for(int j=0;j<8;j++){vec4 l=uLitePos[j],di=uLiteDir[j];if(l.w<.5||di.w<.001)continue;
@@ -523,7 +538,8 @@ void main(){vec3 c=max(texture2D(uScene,vUV).rgb,vec3(0.))+decodeGlow(texture2D(
     let lite=null,liteDisabled=false,liteSize='',liteTargets=[];
     function freeLite(){for(const t of liteTargets){gl.deleteFramebuffer(t.frame);gl.deleteTexture(t.tex)}liteTargets=[];liteSize=''}
     function initLite(){if(liteDisabled)return false;if(lite)return true;try{
-      lite={base:makeProgram(gl,nightBaseVS(originalVS),smoothNightFS),inst:makeProgram(gl,nightInstVS.replace('vColor=aTint;','vColor=aTint*aShade;').replace('gl_Position.z-=.00016*gl_Position.w','gl_Position.z-=.000035*gl_Position.w'),smoothNightFS)};
+      const frag=(gl.getExtension('OES_standard_derivatives')?'#extension GL_OES_standard_derivatives : enable\n#define CAR_NORMALS 1\n':'')+smoothNightFS;
+      lite={base:makeProgram(gl,nightBaseVS(originalVS),frag),inst:makeProgram(gl,nightInstVS.replace('vColor=aTint;','vColor=aTint*aShade;').replace('gl_Position.z-=.00016*gl_Position.w','gl_Position.z-=.000035*gl_Position.w'),frag)};
       if(hdrPossible){lite.down=makeProgram(gl,screenVS,bloomDownFS);lite.blur=makeProgram(gl,screenVS,bloomBlurFS);lite.tone=makeProgram(gl,screenVS,smoothToneFS)}
       if(api.instancing){if(!quad){quad=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,quad);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,-1,1,1,-1,1,1]),gl.STATIC_DRAW)}
         const count=780,buffer=gl.createBuffer(),data=new Float32Array(count*4),key=h32('rain-particles');for(let i=0;i<count;i++)data.set([random(key,i*3),random(key,i*3+1),random(key,i*3+2),i<640?0:i<740?1:2],i*4);gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);lite.weather={rain:makeProgram(gl,rainVS,rainFS),count,buffer};}
